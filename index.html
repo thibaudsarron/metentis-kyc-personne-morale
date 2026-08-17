@@ -396,7 +396,7 @@ const state = {
   personneMorale:{
     siren:"", denomination:"", sigle:"", formeJuridique:"", dateCreation:"",
     adresseSiege:"", codePostalSiege:"", villeSiege:"", paysSiege:"France",
-    activitePrincipale:"", codeNAF:"", nombreSalaries:"", capitalSocial:"", dateCloture:""
+    activitePrincipale:"", codeNAF:"", nombreSalaries:"", capitalSocial:"", dateClotureJour:"", dateClotureMois:""
   },
   personnes: [ emptyPerson({representantLegal:true}) ]
 };
@@ -562,7 +562,14 @@ function renderStepPersonneMorale(){
       ${field(state,"personneMorale.codeNAF","Code NAF / APE","text")}
       ${field(state,"personneMorale.nombreSalaries","Nombre de salariés","text")}
       ${field(state,"personneMorale.capitalSocial","Capital social (€)","number",{hint:"Non fourni par cette API gratuite — à compléter manuellement."})}
-      ${field(state,"personneMorale.dateCloture","Date de clôture de l'exercice","date",{hint:"Non fourni par cette API gratuite — à compléter manuellement."})}
+      <div class="field span-2">
+        <label>Date de clôture de l'exercice</label>
+        <div class="grid2" style="gap:8px; max-width:280px;">
+          ${field(state,"personneMorale.dateClotureJour","Jour","select",{options:Array.from({length:31},(_,i)=>String(i+1).padStart(2,'0'))})}
+          ${field(state,"personneMorale.dateClotureMois","Mois","select",{options:["01","02","03","04","05","06","07","08","09","10","11","12"]})}
+        </div>
+        <div class="empty-note" style="margin-top:4px;">Non fourni par cette API gratuite — à compléter manuellement (ex. 31 / 12).</div>
+      </div>
     </div>
     <h4 style="margin-top:20px;font-size:14px;color:var(--dark-green);">Adresse du siège social</h4>
     <div class="grid2">
@@ -1217,6 +1224,15 @@ function applySirenResult(res){
     if(!p0.nom) p0.nom = d.nom || d.denomination || "";
     if(!p0.prenom) p0.prenom = d.prenoms || "";
     if(!p0.fonctionDansSociete) p0.fonctionDansSociete = d.qualite || "";
+    // Adresse du dirigeant : l'API ne fournit en pratique jamais l'adresse personnelle du
+    // dirigeant (uniquement nom/prénom/qualité), on tente quand même au cas où un champ existerait,
+    // sinon on reprend par défaut l'adresse du siège social — modifiable manuellement ensuite.
+    if(!p0.adresseNum){
+      p0.adresseNum = d.adresse || d.numero_voie_type_voie_libelle_voie || pm.adresseSiege || p0.adresseNum;
+      p0.adresseCP = d.code_postal || pm.codePostalSiege || p0.adresseCP;
+      p0.adresseVille = d.commune || d.ville || pm.villeSiege || p0.adresseVille;
+      p0.adressePays = d.pays || pm.paysSiege || p0.adressePays || "France";
+    }
   }
   renderSteps(false);
 }
@@ -1405,7 +1421,7 @@ function generatePDF(){
   qa("Code NAF / APE", pm.codeNAF);
   qa("Nombre de salariés", pm.nombreSalaries);
   qa("Capital social", pm.capitalSocial?`${pm.capitalSocial} €`:'');
-  qa("Date de clôture de l'exercice", pm.dateCloture);
+  qa("Date de clôture de l'exercice", (pm.dateClotureJour && pm.dateClotureMois) ? `${pm.dateClotureJour}/${pm.dateClotureMois}` : '');
   qa("Adresse du siège social", `${pm.adresseSiege||''}, ${pm.codePostalSiege||''} ${pm.villeSiege||''}, ${pm.paysSiege||''}`.trim());
 
   h("Représentants légaux & bénéficiaires effectifs — Vue d'ensemble");
