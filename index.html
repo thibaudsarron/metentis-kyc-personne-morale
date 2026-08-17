@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recueil d'Informations KYC — Personne Morale — Metentis Patrimoine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+
+/* ============ TOKENS ============ */
+:root{
+  --dark-green:#1a3a2e;
+  --dark-green-2:#0f2a20;
+  --gold:#c8a96e;
+  --gold-light:#e2cda0;
+  --cream:#f7f6f2;
+  --white:#ffffff;
+  --ink:#1c2420;
+  --muted:#6b7570;
+  --line:#e2ddd2;
+  --error:#a5432f;
+  --ok:#3f6b52;
+  --radius:4px;
+  --shadow: 0 4px 24px rgba(15,42,32,0.08);
+  --font-display:'Playfair Display', serif;
+  --font-body:'Outfit', sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:var(--font-body); font-weight:400; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--font-display); color:var(--dark-green-2); margin:0; font-weight:600;}
+button{font-family:var(--font-body); cursor:pointer;}
+input,select,textarea{font-family:var(--font-body); font-size:15px;}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+/* ============ SHELL ============ */
+.app-header{
+  background:linear-gradient(160deg,var(--dark-green-2),var(--dark-green) 60%);
+  color:var(--cream); padding:28px 20px 22px; text-align:center; position:relative;
+}
+.brand{display:inline-flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:20px; letter-spacing:.02em; color:var(--gold-light);}
+.corner-logo-badge{position:absolute; top:14px; left:18px; background:#fff; border-radius:6px; padding:5px 9px; display:inline-flex; align-items:center; line-height:0; box-shadow:0 1px 3px rgba(0,0,0,0.15);}
+.corner-logo-badge img{height:20px; width:auto; display:block;}
+.app-header h1{color:var(--white); font-size:clamp(22px,4vw,30px); margin-top:10px;}
+.app-header p{color:#cfe0d6; font-size:14px; margin-top:6px; max-width:520px; margin-left:auto; margin-right:auto;}
+
+.progress-wrap{max-width:760px; margin:0 auto; padding:14px 20px 0;}
+.progress-track{height:4px; background:rgba(255,255,255,0.18); border-radius:2px; overflow:hidden;}
+.progress-fill{height:100%; background:var(--gold); transition:width .35s ease;}
+.progress-label{color:#cfe0d6; font-size:12px; margin-top:8px; letter-spacing:.05em; text-transform:uppercase;}
+
+.steps-nav{display:flex; justify-content:center; gap:6px; flex-wrap:wrap; max-width:820px; margin:16px auto 0; padding:0 16px 20px;}
+.step-pill{
+  border:1px solid rgba(255,255,255,0.25); background:transparent; color:#b9cbc0;
+  font-size:12px; padding:6px 12px; border-radius:20px; transition:.2s; white-space:nowrap;
+}
+.step-pill.active{background:var(--gold); border-color:var(--gold); color:var(--dark-green-2); font-weight:600;}
+.step-pill.done{border-color:var(--gold-light); color:var(--gold-light);}
+
+main{max-width:760px; margin:-8px auto 60px; padding:0 20px;}
+.card{
+  background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:32px clamp(20px,4vw,44px); margin-top:24px; border:1px solid var(--line);
+}
+.section-eyebrow{color:var(--gold); font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:600;}
+.section-title{margin-top:6px; font-size:clamp(20px,3vw,26px);}
+.section-intro{color:var(--muted); font-size:14px; margin-top:10px; line-height:1.6;}
+
+.subsection{margin-top:30px; padding-top:22px; border-top:1px solid var(--line);}
+.subsection:first-of-type{border-top:none; padding-top:0;}
+.subsection h3{font-size:16px; color:var(--dark-green); margin-bottom:4px;}
+.subsection .hint{color:var(--muted); font-size:13px; margin-bottom:14px;}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.grid2 .span-2, .grid3 .span-2{grid-column:1/-1;}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;}
+@media(max-width:620px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+.field{margin-bottom:14px;}
+.field label{display:block; font-size:12.5px; color:var(--dark-green); font-weight:600; margin-bottom:5px; letter-spacing:.01em;}
+.field .opt{font-weight:400; color:var(--muted); font-style:italic;}
+.field input[type=text], .field input[type=number], .field input[type=date],
+.field input[type=email], .field input[type=tel], .field select, .field textarea{
+  width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius);
+  background:var(--cream); color:var(--ink); transition:.15s;
+}
+.field textarea{min-height:70px; resize:vertical;}
+.field input:focus, .field select:focus, .field textarea:focus{border-color:var(--gold); background:var(--white);}
+
+.radio-row, .check-row{display:flex; gap:18px; flex-wrap:wrap; margin-top:4px;}
+.radio-opt, .check-opt{display:flex; align-items:center; gap:7px; font-size:14px; color:var(--ink); cursor:pointer;}
+.radio-opt input, .check-opt input{accent-color:var(--dark-green); width:16px; height:16px;}
+
+.investor-toggle{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  background:var(--cream); border:1px dashed var(--gold); border-radius:var(--radius);
+  padding:14px 18px; margin:20px 0 6px;
+}
+.investor-toggle .txt strong{display:block; color:var(--dark-green); font-size:14px;}
+.investor-toggle .txt span{font-size:12.5px; color:var(--muted);}
+.switch{position:relative; width:46px; height:26px; flex:none;}
+.switch input{opacity:0; width:0; height:0;}
+.slider{position:absolute; inset:0; background:#cdd6cf; border-radius:20px; transition:.2s;}
+.slider:before{content:""; position:absolute; width:20px; height:20px; left:3px; top:3px; background:white; border-radius:50%; transition:.2s;}
+.switch input:checked + .slider{background:var(--dark-green);}
+.switch input:checked + .slider:before{transform:translateX(20px);}
+
+.investor2-block{border-left:3px solid var(--gold); padding-left:18px; margin-top:16px; display:none;}
+.investor2-block.show{display:block;}
+.investor2-block .tag{display:inline-block; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:10px;}
+
+/* repeatable rows */
+.rep-list{display:flex; flex-direction:column; gap:14px; margin-top:10px;}
+.rep-item{
+  border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; background:#fcfbf9; position:relative;
+}
+.rep-item-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+.rep-item-head .idx{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:700;}
+.rep-remove{background:none; border:none; color:var(--error); font-size:13px; font-weight:600; padding:4px 8px;}
+.rep-remove:hover{text-decoration:underline;}
+.btn-add{
+  border:1.5px dashed var(--dark-green); background:transparent; color:var(--dark-green);
+  padding:10px 16px; border-radius:var(--radius); font-size:13.5px; font-weight:600; margin-top:6px;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.btn-add:hover{background:var(--cream);}
+.empty-note{color:var(--muted); font-size:13px; font-style:italic; margin-top:6px;}
+
+.owner-chip-row{display:flex; gap:8px; margin-top:2px; flex-wrap:wrap;}
+.owner-chip{border:1px solid var(--line); border-radius:20px; padding:6px 12px; font-size:12.5px; color:var(--muted); cursor:pointer; transition:.15s;}
+.owner-chip.active{background:var(--dark-green); border-color:var(--dark-green); color:white;}
+
+/* objectives */
+.obj-list{display:flex; flex-direction:column; gap:8px; margin-top:14px;}
+.obj-card{
+  display:flex; align-items:center; gap:14px; border:1px solid var(--line); border-radius:var(--radius);
+  padding:12px 14px; background:#fcfbf9; transition:.15s; cursor:pointer;
+}
+.obj-card:hover{border-color:var(--gold);}
+.obj-card.ranked{background:var(--dark-green); border-color:var(--dark-green);}
+.obj-card.ranked .obj-label{color:white;}
+.obj-rank{
+  width:30px; height:30px; border-radius:50%; border:2px solid var(--line); flex:none;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:var(--muted);
+  background:white;
+}
+.obj-card.ranked .obj-rank{background:var(--gold); border-color:var(--gold); color:var(--dark-green-2);}
+.obj-label{font-size:14px; color:var(--ink); flex:1;}
+.obj-note{color:var(--muted); font-size:13px; margin-top:10px;}
+
+/* accordion */
+.accordion{border:1px solid var(--line); border-radius:var(--radius); margin-top:14px; overflow:hidden;}
+.accordion-head{
+  display:flex; justify-content:space-between; align-items:center; padding:14px 16px;
+  background:var(--cream); font-size:14px; font-weight:600; color:var(--dark-green);
+}
+.accordion-head .chev{transition:.2s;}
+.accordion.open .chev{transform:rotate(180deg);}
+.accordion-body{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+.accordion.open .accordion-body{max-height:2000px;}
+.accordion-body-inner{padding:14px 16px; font-size:13px; color:var(--muted); line-height:1.7; background:white;}
+
+/* nav buttons */
+.step-actions{display:flex; justify-content:space-between; margin-top:32px; gap:12px;}
+.btn{
+  padding:13px 26px; border-radius:var(--radius); font-size:14px; font-weight:600; border:none; transition:.15s;
+  letter-spacing:.01em;
+}
+.btn-primary{background:var(--dark-green); color:white;}
+.btn-primary:hover{background:var(--dark-green-2);}
+.btn-ghost{background:transparent; color:var(--dark-green); border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--dark-green);}
+.btn:disabled{opacity:.4; cursor:not-allowed;}
+
+.attest-box{background:var(--cream); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-top:18px;}
+.attest-box label.check-opt{align-items:flex-start; font-size:13.5px; line-height:1.6;}
+.attest-box .check-opt input{margin-top:3px;}
+
+/* success screen */
+.success-wrap{text-align:center; padding:50px 20px;}
+.success-wrap .icon{font-size:44px;}
+.success-wrap h2{margin-top:14px;}
+.success-wrap p{color:var(--muted); margin-top:10px; max-width:440px; margin-left:auto; margin-right:auto;}
+.pdf-btn-row{display:flex; gap:12px; justify-content:center; margin-top:24px; flex-wrap:wrap;}
+
+footer{text-align:center; color:var(--muted); font-size:11px; line-height:1.7; padding:22px 20px 34px; max-width:760px; margin:0 auto; border-top:1px solid var(--line); margin-top:20px;}
+footer a{color:var(--dark-green); text-decoration:underline;}
+
+.req::after{content:" *"; color:var(--error);}
+.error-msg{color:var(--error); font-size:12.5px; margin-top:4px; display:none;}
+.field.invalid input, .field.invalid select{border-color:var(--error);}
+
+.field-disabled{opacity:.45;}
+.field-disabled input, .field-disabled select, .field-disabled textarea{background:#ececec; cursor:not-allowed;}
+
+.addr-suggestions{position:absolute; top:100%; left:0; right:0; background:var(--white); border:1px solid var(--line); border-top:none; max-height:220px; overflow-y:auto; z-index:50; box-shadow:var(--shadow); border-radius:0 0 var(--radius) var(--radius); display:none;}
+.addr-suggestions.show{display:block;}
+.addr-suggestion-item{padding:9px 12px; font-size:13.5px; cursor:pointer; border-bottom:1px solid var(--line);}
+.addr-suggestion-item:last-child{border-bottom:none;}
+.addr-suggestion-item:hover{background:var(--cream);}
+.field.invalid .error-msg{display:block;}
+
+@media print{ .app-header, .steps-nav, .step-actions, footer{display:none;} }
+
+.person-card{border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; background:#fcfbf9; margin-top:18px; position:relative;}
+.person-card-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; flex-wrap:wrap;}
+.person-role-badges{display:flex; gap:6px; flex-wrap:wrap;}
+.role-badge{font-size:11px; letter-spacing:.05em; text-transform:uppercase; font-weight:700; padding:4px 10px; border-radius:20px; background:var(--dark-green); color:white;}
+.role-badge.alt{background:var(--gold); color:var(--dark-green-2);}
+.person-remove{background:none; border:none; color:var(--error); font-size:13px; font-weight:600; padding:4px 8px; white-space:nowrap;}
+.person-remove:hover{text-decoration:underline;}
+.siren-row{display:flex; gap:10px; align-items:flex-start;}
+.siren-row input{flex:1;}
+.siren-status{font-size:12.5px; margin-top:8px; padding:8px 10px; border-radius:var(--radius); display:none;}
+.siren-status.show{display:block;}
+.siren-status.loading{background:#f0ede4; color:var(--muted);}
+.siren-status.success{background:#e8f0ea; color:var(--ok);}
+.siren-status.error, .siren-status.notfound{background:#f6e9e5; color:var(--error);}
+.also-role-check{margin-top:10px; margin-bottom:4px;}
+.add-person-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;}
+
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="corner-logo-badge" id="cornerLogoBadge" style="display:none;">
+    <img id="brandLogo" alt="Metentis Patrimoine">
+  </div>
+  <div class="brand">
+    <span id="brandText">Metentis Patrimoine</span>
+  </div>
+  <h1>Recueil d'informations KYC — Personne Morale</h1>
+  <p>Ce questionnaire nous permet de connaitre votre structure, ses représentants légaux et bénéficiaires effectifs, afin de vous proposer un conseil patrimonial personnalisé et conforme à la réglementation.</p>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:14%"></div></div>
+    <div class="progress-label" id="progressLabel">Étape 1 sur 7</div>
+  </div>
+</header>
+
+<nav class="steps-nav" id="stepsNav"></nav>
+
+<main>
+  <form id="kycForm" novalidate>
+    <div id="stepsContainer"></div>
+  </form>
+
+  <div class="card success-wrap" id="successScreen" style="display:none;">
+    <div class="icon">🌿</div>
+    <h2>Merci, votre dossier a bien été transmis</h2>
+    <p>Thibaud Sarron reçoit votre recueil d'informations et reviendra vers vous prochainement. Vous pouvez télécharger un récapitulatif PDF de vos réponses ci-dessous pour vos archives.</p>
+    <div class="pdf-btn-row">
+      <button type="button" class="btn btn-primary" id="dlPdfBtn">Télécharger le PDF récapitulatif</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  METENTIS PATRIMOINE — 6 Rue Pouchet, 75017 PARIS — SIREN : 983 642 497<br>
+  Conseiller en Investissements Financiers (CIF), Mandataire d'intermédiaire d'assurance (MIA) & Mandataire d'intermédiaire en Opérations de Banque et en Services de Paiement (MIOBSP) — Immatriculé à l'ORIAS sous le numéro 24001368 — <a href="https://www.orias.fr" target="_blank" rel="noopener">www.orias.fr</a><br>
+  Adhérent de l'ANACOFI-CIF, association agréée par l'Autorité des Marchés Financiers — R.C. Professionnelle MMA IARD Assurances n° 127 128 662
+</footer>
+
+<script>
+/* =========================================================
+   METENTIS — KYC PERSONNE MORALE — CONFIGURATION
+   1) Remplacer FORMSPREE_ENDPOINT par votre endpoint Formspree si besoin
+   2) Héberger ce fichier tel quel sur GitHub Pages
+   ========================================================= */
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mvkpwvqn";
+
+/* Logo Metentis (base64) */
+const METENTIS_LOGO_BASE64 = "data:image/png;base64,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";
+const METENTIS_LOGO_RATIO = 444/92;
+
+/* ============ OBJECTIFS ============ */
+const OBJECTIFS = [
+  "Optimiser la rentabilité de ses placements",
+  "Optimiser sa fiscalité",
+  "Aider ses enfants",
+  "Protéger le conjoint survivant",
+  "Protéger ses proches",
+  "Préparer sa retraite",
+  "Financer un achat immobilier",
+  "Obtenir des revenus complémentaires",
+  "Se constituer un patrimoine",
+  "Transmettre son patrimoine",
+  "Transmettre son entreprise",
+  "Se prémunir contre les accidents de la vie"
+];
+const MIN_OBJECTIFS = 3;
+
+/* ============ HELPERS ============ */
+function getVal(obj, path){
+  const parts = path.replace(/\[(\d+)\]/g,'.$1').split('.');
+  let cur = obj;
+  for(const p of parts){ if(cur==null) return ""; cur = cur[p]; }
+  return cur==null? "": cur;
+}
+function setVal(obj, path, value){
+  const parts = path.replace(/\[(\d+)\]/g,'.$1').split('.');
+  let cur = obj;
+  for(let i=0;i<parts.length-1;i++){ cur = cur[parts[i]]; }
+  cur[parts[parts.length-1]] = value;
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function personLabel(idx, fallback){
+  const p = state.personnes[idx];
+  if(!p) return fallback;
+  const full = `${p.prenom||''} ${p.nom||''}`.trim();
+  return full || fallback;
+}
+function personRoleLabel(p){
+  if(p.role.representantLegal && p.role.beneficiaireEffectif) return "Représentant légal & bénéficiaire effectif";
+  if(p.role.representantLegal) return "Représentant légal";
+  if(p.role.beneficiaireEffectif) return "Bénéficiaire effectif";
+  return "";
+}
+
+function field(obj, path, label, type, opts){
+  opts = opts || {};
+  const id = path.replace(/[.\[\]]/g,'_');
+  const val = getVal(obj, path);
+  const dis = opts.disabled ? 'disabled' : '';
+  let inner = "";
+  if(type==="text"||type==="number"||type==="date"||type==="email"||type==="tel"){
+    inner = `<input type="${type}" id="${id}" data-path="${path}" value="${val ? escapeHtml(val):''}" ${opts.placeholder?`placeholder="${escapeHtml(opts.placeholder)}"`:''} ${dis}>`;
+  } else if(type==="textarea"){
+    inner = `<textarea id="${id}" data-path="${path}" ${dis}>${val?escapeHtml(val):''}</textarea>`;
+  } else if(type==="select"){
+    inner = `<select id="${id}" data-path="${path}" ${dis}><option value="">— Sélectionner —</option>` +
+      opts.options.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join('') + `</select>`;
+  }
+  return `<div class="field ${opts.span2?'span-2':''} ${opts.disabled?'field-disabled':''}" ${opts.style?`style="${opts.style}"`:''}>
+    <label ${opts.required?'class="req"':''} for="${id}">${label}</label>
+    ${inner}
+    ${opts.hint?`<div class="empty-note" style="margin-top:4px;">${opts.hint}</div>`:''}
+  </div>`;
+}
+
+function radioGroup(path, label, options, required, disabled){
+  const val = getVal(state, path);
+  const dis = disabled ? 'disabled' : '';
+  return `<div class="field ${disabled?'field-disabled':''}">
+    <label ${required?'class="req"':''}>${label}</label>
+    <div class="radio-row">
+      ${options.map(o=>`<label class="radio-opt"><input type="radio" name="${path}" data-path="${path}" value="${o}" ${val===o?'checked':''} ${dis}> ${o}</label>`).join('')}
+    </div>
+  </div>`;
+}
+
+function accordion(id, title, bodyHtml){
+  return `<div class="accordion" id="acc_${id}">
+    <div class="accordion-head" data-accordion="${id}"><span>${title}</span><span class="chev">▾</span></div>
+    <div class="accordion-body"><div class="accordion-body-inner">${bodyHtml}</div></div>
+  </div>`;
+}
+
+/* ============ DATA MODEL ============ */
+function emptyPerson(role){
+  return {
+    role: { representantLegal: !!(role && role.representantLegal), beneficiaireEffectif: !!(role && role.beneficiaireEffectif) },
+    civilite:"", nom:"", prenom:"", nomNaissance:"", dateNaissance:"", lieuNaissance:"", nationalite:"",
+    fonctionDansSociete:"",
+    mobile:"", email:"",
+    adresseNum:"", adresseCP:"", adresseVille:"", adressePays:"France",
+    logement:"", projetAchatRP:"", projetAccompagnement:"", projetDescription:"",
+    situationFamille:"", situationFamilleDepuis:"", regimeMatrimonial:"", regimeMatrimonialPrecision:"",
+    envisageMariage:"", envisageMariageDate:"",
+    protectionConjoint:"",
+    enfants:[],
+    statutPro:"", libelleProfession:"", proDepuis:"", evolutionPro:"",
+    revenus:[],
+    tmiConnu:"", tmiValeur:"", changementFiscal:"",
+    retraiteAge:"", retraiteRevenusSouhaites:"", retraitePensionEstimee:"",
+    transmissionAnticipee:"", transmissionDetail:"",
+    placements:[], immobilier:[], patrimoinePro:[], charges:[], credits:[],
+    placementsSatisfaction:"", reorganisationMontant:"", placementsInadaptes:"", autresProjetsAchat:"",
+    objectifsRank:{}, epargneMensuelle:"", epargnePrecaution:"", objectifsPrecisions:"",
+    ppeExpose:"", ppeLien:"", ppeFonction:"", ppeLieu:"", ppeAutrePays:"", ppeDepuis:"",
+    fatcaCitoyenUSA:"", fatcaResidentUSA:"", fatcaTIN:"", fatcaTINNumero:"",
+    crsResidentAutre:"", crsPays:"", crsNumFiscal:"", crsNumFiscalNumero:"",
+    signatureNom:"", signatureDate:"", signatureConsent:false
+  };
+}
+
+const state = {
+  personneMorale:{
+    siren:"", denomination:"", sigle:"", formeJuridique:"", dateCreation:"",
+    adresseSiege:"", codePostalSiege:"", villeSiege:"", paysSiege:"France",
+    activitePrincipale:"", codeNAF:"", nombreSalaries:"", capitalSocial:"", dateCloture:""
+  },
+  personnes: [ emptyPerson({representantLegal:true}) ]
+};
+
+/* ============ REPEATABLE SCHEMAS (imbriquées, scope = une personne) ============ */
+const SCHEMAS = {
+  enfants:{
+    label:"enfant", labelPlural:"enfants",
+    fields:[
+      {k:"nom", label:"Nom", type:"text"},
+      {k:"prenom", label:"Prénom", type:"text"},
+      {k:"dateNaissance", label:"Date de naissance", type:"date"},
+      {k:"aCharge", label:"À charge", type:"checkbox"},
+      {k:"gardeAlternee", label:"Garde alternée", type:"checkbox"}
+    ]
+  },
+  revenus:{
+    label:"ligne de revenu", labelPlural:"revenus",
+    fields:[
+      {k:"nature", label:"Nature", type:"select", options:["Salaires","Rémunération de gérance","BNC","BIC","Pensions","Dividendes","Autres"]},
+      {k:"montant", label:"Montant annuel (€)", type:"number"}
+    ]
+  },
+  placements:{
+    label:"placement", labelPlural:"placements",
+    fields:[
+      {k:"type", label:"Type de placement", type:"select", span:2, options:["Livret A","LDD / LDDS","Livret Jeune","PEL","CEL","Compte à terme","Compte courant","Assurance vie","PER (Plan Épargne Retraite)","Compte-titres ordinaire (CTO)","PEA","PEA-PME","SCPI","FCPI / FIP","Épargne salariale (PEE / PERCO)","Cryptomonnaies","Autre"]},
+      {k:"typeAutre", label:"Précisez le support", type:"text", span:2, showIf:(item)=>item.type==="Autre"},
+      {k:"etablissement", label:"Établissement financier", type:"text"},
+      {k:"dateSouscription", label:"Date de souscription", type:"date"},
+      {k:"valeurActuelle", label:"Valeur actuelle (€)", type:"number"},
+      {k:"versementAnnuel", label:"Versement annuel (€)", type:"number"},
+      {k:"particularite", label:"Particularité / composition", type:"textarea", span:2}
+    ]
+  },
+  immobilier:{
+    label:"bien immobilier", labelPlural:"biens immobiliers",
+    fields:[
+      {k:"type", label:"Type de bien", type:"text", span:2},
+      {k:"ville", label:"Ville", type:"text"},
+      {k:"dateAcquisition", label:"Date d'acquisition", type:"date"},
+      {k:"valeurAcquisition", label:"Valeur d'acquisition (€)", type:"number"},
+      {k:"valeurActuelle", label:"Valeur actuelle (€)", type:"number"},
+      {k:"rpSecondaire", label:"RP / Secondaire / Locatif", type:"select", options:["Résidence principale","Résidence secondaire","Investissement locatif"]},
+      {k:"locationType", label:"Location nue / meublée", type:"select", options:["Non loué","Location nue","Location meublée"], disableIf:(item)=>item.rpSecondaire==="Résidence principale"},
+      {k:"loyerBrut", label:"Loyer brut annuel (€)", type:"number", disableIf:(item)=>item.rpSecondaire==="Résidence principale"},
+      {k:"loyerNet", label:"Loyer net annuel (€)", type:"number", disableIf:(item)=>item.rpSecondaire==="Résidence principale"},
+      {k:"demembrement", label:"Démembrement ?", type:"text"},
+      {k:"particulariteSCI", label:"Particularités (détention SCI IS/IR)", type:"text", span:2}
+    ]
+  },
+  patrimoinePro:{
+    label:"actif", labelPlural:"autres actifs",
+    fields:[
+      {k:"libelle", label:"Libellé (parts de société, fonds de commerce, objet d'art…)", type:"text", span:2},
+      {k:"valeurActuelle", label:"Valeur actuelle (€)", type:"number"},
+      {k:"particularite", label:"Particularités à expliquer", type:"textarea", span:2}
+    ]
+  },
+  charges:{
+    label:"charge", labelPlural:"charges",
+    fields:[
+      {k:"libelle", label:"Libellé (loyer, pension alimentaire…)", type:"text", span:2},
+      {k:"parMois", label:"Montant par mois (€)", type:"number"}
+    ]
+  },
+  credits:{
+    label:"crédit", labelPlural:"crédits",
+    fields:[
+      {k:"type", label:"Type de crédit", type:"text", span:2},
+      {k:"etablissementPreteur", label:"Établissement prêteur", type:"text"},
+      {k:"dateEmprunt", label:"Date d'emprunt", type:"date"},
+      {k:"dateFin", label:"Date de fin", type:"date"},
+      {k:"tauxNominal", label:"Taux nominal (%)", type:"number"},
+      {k:"montantCredit", label:"Montant du crédit (€)", type:"number"},
+      {k:"capitalRestantDu", label:"Capital restant dû (€)", type:"number"},
+      {k:"mensualites", label:"Mensualités (€)", type:"number"},
+      {k:"particularite", label:"Particularité", type:"text", span:2}
+    ]
+  }
+};
+
+/* ============ REPEATABLE RENDERING (générique, base path arbitraire) ============ */
+function renderRepeatable(basePath, schemaKey){
+  const schema = SCHEMAS[schemaKey];
+  const items = getVal(state, basePath) || [];
+  let html = `<div class="rep-list">`;
+  if(items.length===0){
+    html += `<p class="empty-note">Aucun ${schema.label} ajouté pour l'instant.</p>`;
+  }
+  items.forEach((item, idx)=>{
+    html += `<div class="rep-item">
+      <div class="rep-item-head">
+        <span class="idx">${schema.label} ${idx+1}</span>
+        <button type="button" class="rep-remove" data-removerep="${basePath}:${idx}">Supprimer</button>
+      </div>
+      <div class="grid2">`;
+    schema.fields.forEach(f=>{
+      if(f.showIf && !f.showIf(item)) return;
+      const disabled = f.disableIf ? f.disableIf(item) : false;
+      const dis = disabled ? 'disabled' : '';
+      const path = `${basePath}[${idx}].${f.k}`;
+      const val = item[f.k];
+      const spanStyle = f.span===2 ? 'grid-column:1/-1;' : '';
+      const disCls = disabled ? ' field-disabled' : '';
+      if(f.type==="checkbox"){
+        html += `<div class="field${disCls}" style="${spanStyle}"><label class="check-opt"><input type="checkbox" data-path="${path}" ${val?'checked':''} ${dis}> ${f.label}</label></div>`;
+      } else if(f.type==="select"){
+        html += `<div class="field${disCls}" style="${spanStyle}"><label>${f.label}</label><select data-path="${path}" ${dis}><option value="">— Sélectionner —</option>${f.options.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join('')}</select></div>`;
+      } else if(f.type==="textarea"){
+        html += `<div class="field${disCls}" style="${spanStyle}"><label>${f.label}</label><textarea data-path="${path}" ${dis}>${val?escapeHtml(val):''}</textarea></div>`;
+      } else {
+        html += `<div class="field${disCls}" style="${spanStyle}"><label>${f.label}</label><input type="${f.type}" data-path="${path}" value="${val?escapeHtml(val):''}" ${dis}></div>`;
+      }
+    });
+    html += `</div></div>`;
+  });
+  html += `</div><button type="button" class="btn-add" data-addrep="${basePath}:${schemaKey}">+ Ajouter ${schema.label==="autres actifs"?"un actif":(schema.label==="ligne de revenu"?"une ligne de revenu":"un "+schema.label)}</button>`;
+  return html;
+}
+function blankRowFor(schemaKey){
+  const schema = SCHEMAS[schemaKey];
+  const row = {};
+  schema.fields.forEach(f=>{ row[f.k] = f.type==="checkbox" ? false : ""; });
+  return row;
+}
+
+/* ============ STEP DEFINITIONS ============ */
+const STEPS = [
+  {id:"pm", short:"Personne morale", title:"Personne morale & représentants", render:renderStepPersonneMorale},
+  {id:"famille", short:"Famille", title:"Situation de famille", render:renderStepFamille},
+  {id:"pro", short:"Pro & Fiscal", title:"Situation professionnelle & fiscale", render:renderStepPro},
+  {id:"avenir", short:"Avenir", title:"Vision de l'avenir", render:renderStepAvenir},
+  {id:"patrimoine", short:"Patrimoine", title:"Patrimoine des personnes physiques associées", render:renderStepPatrimoine},
+  {id:"objectifs", short:"Objectifs", title:"Objectifs patrimoniaux", render:renderStepObjectifs},
+  {id:"conformite", short:"Conformité & signature", title:"Conformité réglementaire & signature", render:renderStepConformite}
+];
+let currentStep = 0;
+
+/* ============ STEP 0 — PERSONNE MORALE & PERSONNES ============ */
+function renderStepPersonneMorale(){
+  const pm = state.personneMorale;
+  let html = `
+  <div class="section-eyebrow">01 · Structure</div>
+  <h2 class="section-title">Personne morale & représentants</h2>
+  <p class="section-intro">Renseignez le SIREN de la structure pour pré-remplir automatiquement ses informations légales (source : API officielle recherche-entreprises.data.gouv.fr). Vous pourrez compléter ou corriger chaque champ.</p>
+
+  <div class="subsection">
+    <h3>Personne morale 1</h3>
+    <div class="field">
+      <label class="req">Numéro SIREN</label>
+      <div class="siren-row">
+        <input type="text" id="sirenInput" maxlength="11" inputmode="numeric" placeholder="9 chiffres, ex. 552100554" value="${escapeHtml(pm.siren)}">
+        <button type="button" class="btn btn-ghost" id="sirenLookupBtn">Rechercher</button>
+      </div>
+      <div class="siren-status" id="sirenStatus"></div>
+    </div>
+    <div class="grid2" style="margin-top:14px;">
+      ${field(state,"personneMorale.denomination","Dénomination sociale","text",{required:true, span2:true})}
+      ${field(state,"personneMorale.formeJuridique","Forme juridique","text")}
+      ${field(state,"personneMorale.dateCreation","Date de création","date")}
+      ${field(state,"personneMorale.activitePrincipale","Activité principale (code NAF)","text",{hint:"L'API ne fournit que le code NAF, pas son libellé en clair — à préciser si besoin."})}
+      ${field(state,"personneMorale.codeNAF","Code NAF / APE","text")}
+      ${field(state,"personneMorale.nombreSalaries","Nombre de salariés","text")}
+      ${field(state,"personneMorale.capitalSocial","Capital social (€)","number",{hint:"Non fourni par cette API gratuite — à compléter manuellement."})}
+      ${field(state,"personneMorale.dateCloture","Date de clôture de l'exercice","date",{hint:"Non fourni par cette API gratuite — à compléter manuellement."})}
+    </div>
+    <h4 style="margin-top:20px;font-size:14px;color:var(--dark-green);">Adresse du siège social</h4>
+    <div class="grid2">
+      ${field(state,"personneMorale.adresseSiege","Adresse","text",{span2:true})}
+      ${field(state,"personneMorale.codePostalSiege","Code postal","text")}
+      ${field(state,"personneMorale.villeSiege","Ville","text")}
+      ${field(state,"personneMorale.paysSiege","Pays","text")}
+    </div>
+  </div>
+  `;
+
+  state.personnes.forEach((p,idx)=>{
+    html += renderPersonIdentityCard(idx);
+  });
+
+  html += `
+  <div class="add-person-row">
+    <button type="button" class="btn-add" data-addperson="representantLegal">+ Ajouter un représentant légal</button>
+    <button type="button" class="btn-add" data-addperson="beneficiaireEffectif">+ Ajouter un bénéficiaire effectif</button>
+  </div>
+  `;
+  return html;
+}
+
+function renderPersonIdentityCard(idx){
+  const p = state.personnes[idx];
+  const prefix = `personnes[${idx}]`;
+  const label = personLabel(idx, `Personne ${idx+1}`);
+  const canRemove = state.personnes.length>1;
+  const showAlsoBenefCheck = p.role.representantLegal && !p.role.beneficiaireEffectif;
+  return `
+  <div class="person-card">
+    <div class="person-card-head">
+      <div>
+        <div class="person-role-badges">
+          ${p.role.representantLegal?'<span class="role-badge">Représentant légal</span>':''}
+          ${p.role.beneficiaireEffectif?'<span class="role-badge alt">Bénéficiaire effectif</span>':''}
+        </div>
+        <div style="font-family:var(--font-display);font-size:16px;color:var(--dark-green-2);margin-top:6px;">${label}</div>
+      </div>
+      ${canRemove?`<button type="button" class="person-remove" data-removeperson="${idx}">Supprimer cette personne</button>`:''}
+    </div>
+
+    <div class="grid2">
+      ${radioGroup(`${prefix}.civilite`, "Civilité", ["Mr","Mme"])}
+      ${field(state, `${prefix}.nom`, "Nom", "text", {required:true})}
+      ${field(state, `${prefix}.prenom`, "Prénom", "text", {required:true})}
+      ${field(state, `${prefix}.nomNaissance`, "Nom de naissance", "text")}
+      ${field(state, `${prefix}.dateNaissance`, "Né(e) le", "date", {required:true})}
+      ${field(state, `${prefix}.lieuNaissance`, "Lieu de naissance", "text")}
+      ${field(state, `${prefix}.nationalite`, "Nationalité", "text")}
+      ${field(state, `${prefix}.fonctionDansSociete`, "Fonction au sein de la structure", "text", {required:true, placeholder:"Gérant, Président, Associé…"})}
+      ${field(state, `${prefix}.mobile`, "Mobile", "tel", {required:true})}
+      ${field(state, `${prefix}.email`, "Email", "email", {required:true})}
+    </div>
+
+    ${showAlsoBenefCheck?`
+    <div class="also-role-check">
+      <label class="check-opt"><input type="checkbox" data-path="${prefix}.role.beneficiaireEffectif" ${p.role.beneficiaireEffectif?'checked':''}> Cette personne est aussi bénéficiaire effectif</label>
+    </div>`:''}
+
+    <h3 style="margin-top:22px;font-size:14px;color:var(--dark-green);">Adresse</h3>
+    ${idx>0?`<button type="button" class="btn-add" data-copyaddr="${prefix}" style="margin-bottom:14px;">📋 Copier l'adresse de ${personLabel(0,"la personne 1")}</button>`:''}
+    <div class="grid2">
+      <div class="field span-2" style="position:relative;">
+        <label class="req" for="addrInput_p${idx}">Numéro et rue</label>
+        <input type="text" id="addrInput_p${idx}" value="${escapeHtml(getVal(state,`${prefix}.adresseNum`))}" autocomplete="off" placeholder="Commencez à taper votre adresse…">
+        <div class="addr-suggestions" id="addrSuggest_p${idx}"></div>
+      </div>
+      ${field(state, `${prefix}.adresseCP`, "Code postal", "text")}
+      ${field(state, `${prefix}.adresseVille`, "Ville", "text")}
+      ${field(state, `${prefix}.adressePays`, "Pays de résidence", "text")}
+    </div>
+
+    <h3 style="margin-top:22px;font-size:14px;color:var(--dark-green);">Logement</h3>
+    ${radioGroup(`${prefix}.logement`, "Vous êtes", ["Propriétaire","Locataire","Logé à titre gratuit"])}
+    <div style="${getVal(state,`${prefix}.logement`)==='Propriétaire'?'display:none;':''}">
+      ${radioGroup(`${prefix}.projetAchatRP`, "Projet d'achat de résidence principale ?", ["Oui","Non"])}
+      ${radioGroup(`${prefix}.projetAccompagnement`, "Souhaitez-vous un accompagnement pour le financement ?", ["Oui","Non"])}
+      ${field(state, `${prefix}.projetDescription`, "Décrivez votre projet (montant, lieu, type de logement, apport, travaux…)", "textarea", {span2:true})}
+    </div>
+  </div>
+  `;
+}
+
+/* ============ STEP 1 — FAMILLE (par personne) ============ */
+function renderStepFamille(){
+  let html = `
+  <div class="section-eyebrow">02 · Foyer de chaque personne</div>
+  <h2 class="section-title">Situation de famille</h2>
+  <p class="section-intro">Une section par représentant légal / bénéficiaire effectif renseigné à l'étape précédente.</p>
+  `;
+  state.personnes.forEach((p,idx)=>{
+    const prefix = `personnes[${idx}]`;
+    const label = personLabel(idx, `Personne ${idx+1}`);
+    html += `
+    <div class="subsection">
+      <h3>${label} <span style="font-weight:400;color:var(--muted);font-size:12px;">(${personRoleLabel(p)})</span></h3>
+      ${radioGroup(`${prefix}.situationFamille`,"Situation de famille",["Marié(e)","Célibataire","Séparé(e)","Divorcé(e)","Union libre","Pacsé(e)"],true)}
+      ${field(state,`${prefix}.situationFamilleDepuis`,"Depuis le","date")}
+      <div style="${['Marié(e)'].includes(getVal(state,`${prefix}.situationFamille`))?'':'display:none;'}">
+        ${radioGroup(`${prefix}.regimeMatrimonial`,"Régime matrimonial",["Sans contrat","Séparation de biens","Autre"],true)}
+        ${field(state,`${prefix}.regimeMatrimonialPrecision`,"Précisez si régime particulier","text")}
+      </div>
+      ${radioGroup(`${prefix}.envisageMariage`,"Envisagez-vous de vous marier / pacser ?",["Oui","Non"])}
+      <div style="${getVal(state,`${prefix}.envisageMariage`)==='Oui'?'':'display:none;'}">
+        ${field(state,`${prefix}.envisageMariageDate`,"Date envisagée","date")}
+      </div>
+      <div class="hint" style="margin-top:14px;">Souhaitez-vous que l'on réfléchisse ensemble à une solution pour mieux protéger votre conjoint et votre famille ? Une situation particulière dont nous devrions être au courant ?</div>
+      ${field(state,`${prefix}.protectionConjoint`,"Votre réponse","textarea",{span2:true})}
+      <h4 style="margin-top:20px;font-size:13.5px;color:var(--dark-green);">Enfants</h4>
+      <div class="hint">Ajoutez chaque enfant à charge de ${label}.</div>
+      ${renderRepeatable(`${prefix}.enfants`,"enfants")}
+    </div>
+    `;
+  });
+  return html;
+}
+
+/* ============ STEP 2 — PRO & FISCAL (par personne) ============ */
+function renderStepPro(){
+  let html = `
+  <div class="section-eyebrow">03 · Activité & fiscalité</div>
+  <h2 class="section-title">Situation professionnelle & fiscale</h2>
+  <p class="section-intro">Conformément à l'article L. 541-8-1 4° du code monétaire et financier, nous avons l'obligation de nous renseigner sur la situation financière de chaque personne physique associée.</p>
+  `;
+  state.personnes.forEach((p,idx)=>{
+    const prefix = `personnes[${idx}]`;
+    const label = personLabel(idx, `Personne ${idx+1}`);
+    html += `
+    <div class="subsection">
+      <h3>${label} — Profession</h3>
+      ${radioGroup(`${prefix}.statutPro`,"Statut",["Salarié(e)","Demandeur d'emploi","Fonctionnaire","Indépendant / Profession libérale","Chef d'entreprise","Étudiant(e)","Retraité(e)"],true)}
+      <div class="grid2">
+        ${field(state,`${prefix}.libelleProfession`,"Libellé de votre profession","text",{required:true})}
+        ${field(state,`${prefix}.proDepuis`,"Depuis quelle date","date",{required:true})}
+      </div>
+      ${field(state,`${prefix}.evolutionPro`,"Envisagez-vous une évolution de votre situation professionnelle à court/moyen terme ?","textarea",{span2:true, required:true})}
+
+      <h4 class="req" style="margin-top:20px;font-size:13.5px;color:var(--dark-green);">Revenus annuels nets</h4>
+      <div class="hint">Merci de détailler ici vos revenus professionnels (salaires, BIC/BNC/BA, etc.). Votre avis d'imposition avec les annexes nous sera également très utile pour analyser en détail vos sources de revenus & charges. Merci de renseigner au moins une ligne de revenu.</div>
+      ${renderRepeatable(`${prefix}.revenus`,"revenus")}
+
+      <h4 style="margin-top:20px;font-size:13.5px;color:var(--dark-green);">Situation fiscale <span style="font-weight:400;color:var(--muted);font-size:12px;">(facultatif)</span></h4>
+      ${radioGroup(`${prefix}.tmiConnu`,"Connaissez-vous votre TMI (tranche marginale d'imposition) ?",["Oui","Non"])}
+      <div style="${getVal(state,`${prefix}.tmiConnu`)==='Oui'?'':'display:none;'}">
+        ${field(state,`${prefix}.tmiValeur`,"Votre tranche marginale d'imposition","select",{options:["11%","30%","41%","45%"], required:true})}
+      </div>
+      ${field(state,`${prefix}.changementFiscal`,"Si votre niveau de revenu a fortement évolué ou si un changement de vie peut impacter votre fiscalité, précisez ici","textarea",{span2:true})}
+    </div>
+    `;
+  });
+  return html;
+}
+
+/* ============ STEP 3 — AVENIR (par personne) ============ */
+function renderStepAvenir(){
+  let html = `
+  <div class="section-eyebrow">04 · Retraite & transmission</div>
+  <h2 class="section-title">Vision de l'avenir</h2>
+  `;
+  state.personnes.forEach((p,idx)=>{
+    const prefix = `personnes[${idx}]`;
+    const label = personLabel(idx, `Personne ${idx+1}`);
+    html += `
+    <div class="subsection">
+      <h3>${label}</h3>
+      ${field(state,`${prefix}.retraiteAge`,"À quel âge et comment envisagez-vous votre retraite (voyages, activités sportives…) ?","textarea",{span2:true})}
+      <div class="grid2">
+        ${field(state,`${prefix}.retraiteRevenusSouhaites`,"Revenu mensuel souhaité pour maintenir votre train de vie (€/mois)","number")}
+        ${field(state,`${prefix}.retraitePensionEstimee`,"Pension de retraite estimée par répartition (€/mois)","number")}
+      </div>
+      <div class="hint" style="margin-top:14px;">Les droits de succession peuvent rapidement monter à 20 % et même jusqu'à 60 % dans certains cas.</div>
+      ${radioGroup(`${prefix}.transmissionAnticipee`,"Avez-vous anticipé la transmission de votre patrimoine ?",["Oui","Non"])}
+      ${field(state,`${prefix}.transmissionDetail`,"Si oui, qu'avez-vous fait ? Si non, est-ce un sujet sur lequel vous aimeriez des conseils ?","textarea",{span2:true})}
+    </div>
+    `;
+  });
+  return html;
+}
+
+/* ============ STEP 4 — PATRIMOINE (par personne) ============ */
+function renderStepPatrimoine(){
+  let html = `
+  <div class="section-eyebrow">05 · Patrimoine personnel</div>
+  <h2 class="section-title">Patrimoine des personnes physiques associées</h2>
+  <p class="section-intro">Le patrimoine personnel de chaque représentant légal / bénéficiaire effectif, distinct du patrimoine de la personne morale.</p>
+  `;
+  state.personnes.forEach((p,idx)=>{
+    const prefix = `personnes[${idx}]`;
+    const label = personLabel(idx, `Personne ${idx+1}`);
+    html += `
+    <div class="subsection">
+      <h3>${label}</h3>
+
+      <h4 style="font-size:13.5px;color:var(--dark-green);">Placements financiers</h4>
+      <div class="hint">Livret A, Livret B, CEL, PEL, LEP, Livret Jeune, assurance vie, PEA, compte-titres, FIP, FCPI, SCPI, épargne retraite, épargne salariale, cryptomonnaies…</div>
+      ${renderRepeatable(`${prefix}.placements`,"placements")}
+
+      <h4 style="margin-top:22px;font-size:13.5px;color:var(--dark-green);">Immobilier</h4>
+      <div class="hint">Résidence principale, secondaire, investissements locatifs, parts de SCI…</div>
+      ${renderRepeatable(`${prefix}.immobilier`,"immobilier")}
+
+      <h4 style="margin-top:22px;font-size:13.5px;color:var(--dark-green);">Patrimoine professionnel (ou autre)</h4>
+      <div class="hint">Parts de sociétés (hors la structure objet de ce recueil), fonds de commerce, compte courant d'associé, objet d'art, voiture de collection…</div>
+      ${renderRepeatable(`${prefix}.patrimoinePro`,"patrimoinePro")}
+
+      <h4 style="margin-top:22px;font-size:13.5px;color:var(--dark-green);">Charges</h4>
+      <div class="hint">Loyers, pensions alimentaires, pensions d'éducation…</div>
+      ${renderRepeatable(`${prefix}.charges`,"charges")}
+
+      <h4 style="margin-top:22px;font-size:13.5px;color:var(--dark-green);">Crédits</h4>
+      <div class="hint">Crédits immobiliers, travaux, consommation, voitures…</div>
+      ${renderRepeatable(`${prefix}.credits`,"credits")}
+
+      <h4 style="margin-top:22px;font-size:13.5px;color:var(--dark-green);">Satisfaction & projets</h4>
+      <div class="grid2">
+        ${field(state,`${prefix}.placementsSatisfaction`,"Êtes-vous satisfait(e) de vos placements actuels ? (note de 1 à 10)","number",{required:true})}
+        ${field(state,`${prefix}.reorganisationMontant`,"Si vous souhaitiez réorganiser certains placements pour un meilleur rendement, pour quel montant ?","number")}
+      </div>
+      ${field(state,`${prefix}.placementsInadaptes`,"Considérez-vous certains de vos placements comme inadaptés à vos attentes ? Lesquels et pourquoi ? (répondez \"Aucun\" si non concerné)","textarea",{span2:true, required:true})}
+      ${field(state,`${prefix}.autresProjetsAchat`,"Avez-vous d'autres projets d'achats conséquents à venir prochainement ? (répondez \"Non\" si non concerné)","textarea",{span2:true, required:true})}
+    </div>
+    `;
+  });
+  return html;
+}
+
+/* ============ STEP 5 — OBJECTIFS (par personne) ============ */
+function renderStepObjectifs(){
+  let html = `
+  <div class="section-eyebrow">06 · Priorités</div>
+  <h2 class="section-title">Objectifs patrimoniaux</h2>
+  <p class="section-intro">Cliquez sur les objectifs dans l'ordre de priorité : le premier clic devient la priorité n°1, le suivant n°2, etc. Cliquez à nouveau sur un objectif classé pour le retirer. Merci d'en classer au moins ${MIN_OBJECTIFS} par personne.</p>
+  `;
+  state.personnes.forEach((p,idx)=>{
+    const prefix = `personnes[${idx}]`;
+    const label = personLabel(idx, `Personne ${idx+1}`);
+    const ranks = p.objectifsRank || {};
+    const count = Object.keys(ranks).length;
+    const objList = `<div class="obj-list">` + OBJECTIFS.map((o,i)=>{
+      const r = ranks[i];
+      return `<div class="obj-card ${r?'ranked':''}" data-objcard="${idx}:${i}">
+        <span class="obj-rank">${r||''}</span>
+        <span class="obj-label">${o}</span>
+      </div>`;
+    }).join('') + `</div><p class="obj-note"><strong>${count} / ${OBJECTIFS.length}</strong> objectifs classés — merci d'en classer au moins ${MIN_OBJECTIFS}.</p>`;
+    html += `
+    <div class="subsection">
+      <h3>${label}</h3>
+      ${objList}
+      <div class="grid2" style="margin-top:14px;">
+        ${field(state,`${prefix}.epargneMensuelle`,"Épargne mensuelle envisageable (€/mois)","number",{required:true})}
+        ${field(state,`${prefix}.epargnePrecaution`,"Épargne de précaution souhaitée (€)","number",{required:true})}
+      </div>
+      ${field(state,`${prefix}.objectifsPrecisions`,"Précisions ou autres éléments pouvant impacter cette étude","textarea",{span2:true})}
+    </div>
+    `;
+  });
+  return html;
+}
+
+/* ============ STEP 6 — CONFORMITÉ & SIGNATURE (par personne) ============ */
+function renderStepConformite(){
+  function ppeBlock(prefix){
+    const expose = getVal(state,`${prefix}.ppeExpose`);
+    const lien = getVal(state,`${prefix}.ppeLien`);
+    const disabled = expose==="Non" && lien==="Non";
+    return `
+      ${radioGroup(`${prefix}.ppeExpose`,"Êtes-vous une Personne Politiquement Exposée (PPE) ?",["Oui","Non"],true)}
+      ${radioGroup(`${prefix}.ppeLien`,"Avez-vous un lien familial ou êtes-vous étroitement associé à une PPE ?",["Oui","Non"],true)}
+      <div class="grid2">
+        ${field(state,`${prefix}.ppeFonction`,"Quelle fonction a été exercée ?","text",{disabled})}
+        ${field(state,`${prefix}.ppeDepuis`,"Depuis quelle date","date",{disabled})}
+      </div>
+      ${radioGroup(`${prefix}.ppeLieu`,"La fonction a été exercée",["En France","À l'étranger"],false,disabled)}
+      <div style="${getVal(state,`${prefix}.ppeLieu`)==="À l'étranger"?'':'display:none;'}">
+        ${field(state,`${prefix}.ppeAutrePays`,"Précisez le pays","text")}
+      </div>
+    `;
+  }
+  function fatcaBlock(prefix){
+    return `
+      ${radioGroup(`${prefix}.fatcaCitoyenUSA`,"Êtes-vous citoyen des USA ?",["Oui","Non"],true)}
+      ${radioGroup(`${prefix}.fatcaResidentUSA`,"Êtes-vous résident fiscal des USA ?",["Oui","Non"],true)}
+      ${radioGroup(`${prefix}.fatcaTIN`,"Possédez-vous un n° TIN ?",["Oui","Non"],true)}
+      <div style="${getVal(state,`${prefix}.fatcaTIN`)==="Oui"?'':'display:none;'}">
+        ${field(state,`${prefix}.fatcaTINNumero`,"Numéro TIN","text",{required:true})}
+      </div>
+      <p class="obj-note">Si vous répondez "Oui" à l'une de ces questions, un document W-9 (ou W-8BEN si vous n'êtes plus résident fiscal US) vous sera demandé par ailleurs.</p>
+    `;
+  }
+  function crsBlock(prefix){
+    return `
+      ${radioGroup(`${prefix}.crsResidentAutre`,"Êtes-vous résident fiscal d'un pays autre que la France / les USA ?",["Oui","Non"],true)}
+      <div class="grid2" style="${getVal(state,`${prefix}.crsResidentAutre`)==="Oui"?'':'display:none;'}">
+        ${field(state,`${prefix}.crsPays`,"Lequel ?","text",{required:true})}
+      </div>
+      ${radioGroup(`${prefix}.crsNumFiscal`,"Possédez-vous le n° fiscal de ce pays ?",["Oui","Non"],true)}
+      <div style="${getVal(state,`${prefix}.crsNumFiscal`)==="Oui"?'':'display:none;'}">
+        ${field(state,`${prefix}.crsNumFiscalNumero`,"Numéro fiscal","text",{required:true})}
+      </div>
+    `;
+  }
+
+  let html = `
+  <div class="section-eyebrow">07 · Conformité & signature</div>
+  <h2 class="section-title">Conformité réglementaire</h2>
+
+  ${accordion("ppe","PPE — Personne Politiquement Exposée · en savoir plus", `Votre investisseur est une PPE s'il réside dans un autre État membre de l'Union européenne ou un pays tiers, s'il est exposé à des risques particuliers en raison des fonctions politiques, juridictionnelles ou administratives qu'il exerce ou a exercées dans les 12 derniers mois pour le compte d'un autre État, si des membres directs de sa famille ou des personnes connues pour lui être étroitement associées exercent ou ont exercé ces fonctions dans les 12 derniers mois pour le compte d'un autre État.`)}
+  ${accordion("fatca","FATCA — Foreign Account Tax Compliance Act · en savoir plus", `FATCA est une réglementation américaine visant à lutter contre l'évasion fiscale par des contribuables américains, qui tend à collecter annuellement auprès des institutions financières étrangères les informations concernant les avoirs et revenus enregistrés sur les comptes détenus par les contribuables américains en dehors des États-Unis. Votre investisseur peut être résident aux États-Unis d'Amérique à des fins fiscales notamment dans les cas suivants : il est citoyen américain, il est titulaire d'une carte verte ("green card"), il réside aux États-Unis d'Amérique, ou y a séjourné durant une certaine durée. Auto-certification à remplir par le client : à défaut de réponse ou si vous avez le statut de personne américaine, votre contrat sera reporté à l'administration fiscale française en application de la réglementation américaine FATCA.`)}
+  ${accordion("crs","CRS / AEOI — Échange automatique d'informations · en savoir plus", `CRS permet aux administrations fiscales d'avoir la connaissance systématique des avoirs financiers détenus à l'étranger par leurs résidents fiscaux. Cela s'applique à l'ensemble des pays de l'OCDE.`)}
+  `;
+
+  state.personnes.forEach((p,idx)=>{
+    const prefix = `personnes[${idx}]`;
+    const label = personLabel(idx, `Personne ${idx+1}`);
+    html += `
+    <div class="subsection">
+      <h3>${label} <span style="font-weight:400;color:var(--muted);font-size:12px;">(${personRoleLabel(p)})</span></h3>
+      <h4 style="font-size:13px;color:var(--dark-green);">PPE</h4>
+      ${ppeBlock(prefix)}
+      <h4 style="margin-top:18px;font-size:13px;color:var(--dark-green);">FATCA</h4>
+      ${fatcaBlock(prefix)}
+      <h4 style="margin-top:18px;font-size:13px;color:var(--dark-green);">CRS / AEOI</h4>
+      ${crsBlock(prefix)}
+    </div>
+    `;
+  });
+
+  html += `
+  ${accordion("rgpd","Protection des données personnelles (RGPD) · texte intégral", `Conformément à la réglementation en vigueur en matière de protection des données personnelles, les données personnelles du client et/ou prospect sont collectées par les consultants de Metentis Patrimoine qui agissent pour le compte de la société Metentis Patrimoine, responsables de traitement. Ces données sont traitées pour la fourniture des services qu'elles proposent : à des fins de gestion et/ou de suivi de l'exécution du contrat avec le responsable du traitement ; de conformité avec certaines obligations règlementaires relatives à la lutte contre le blanchiment et le financement du terrorisme (L561-5 et suivants CMF), de connaissance client (article 314-44 RG AMF, article L132-27-1 Code des assurances, R519-21 du code monétaire et financier) ; et d'agrégation des bases de données clients communes au groupe de sociétés. Metentis Patrimoine s'engage à supprimer les données personnelles des prospects trois ans après la date de la signature de ce document. Metentis Patrimoine s'engage à supprimer les données cinq ans après la cessation de la relation entre les responsables de traitement et le client. Metentis Patrimoine s'engage à supprimer les données personnelles cinq ans après la fin de l'engagement de location prévu par le dispositif fiscal en vigueur. Le client bénéficie d'un droit d'accès, de rectification, d'effacement ou de portabilité des données ainsi que d'un droit de limitation ou d'opposition au traitement de ses données personnelles qu'il peut exercer à l'adresse suivante : thibaud.sarron@metentis-patrimoine.com. Le Client et/ou le prospect peut introduire une réclamation au sujet du traitement de ses données personnelles. Les données recueillies pourront être transmises à des tiers (assureurs, sociétés de gestion, promoteurs immobiliers, etc.) en vue de l'accomplissement des diligences nécessaires au traitement des souscriptions et/ou commandes immobilières et/ou de la gestion de la relation. Le client accepte de libérer par les présentes la société Metentis Patrimoine de son obligation de respect du secret professionnel, l'autorise à transmettre les données à toute société exploitant un agrégateur de données. Le consentement susvisé est volontaire et peut être radié ou annulé à tout moment. Le client reconnaît qu'une modification de sa situation peut avoir une incidence sur le service d'investissement ou le conseil fourni. Aussi, doivent être signalées à Metentis Patrimoine, toutes les modifications nécessaires. Si le client ne communique pas les informations requises, le consultant ne pourra pas poursuivre sa mission et devra s'abstenir de recommander les opérations, instruments de services. Au regard de la règlementation FATCA, le client certifie sur l'honneur l'exactitude des réponses apportées ci-dessus et s'engage à informer sans délai l'assureur de tout changement de circonstances pouvant modifier son statut et à fournir une nouvelle auto certification sur le formulaire approprié accompagné des justificatifs éventuels dans les 30 jours suivant ce changement.`)}
+
+  <div class="subsection">
+    <h3>Signature</h3>
+    <p class="section-intro">En signant ce document, chaque personne certifie sur l'honneur l'exactitude des réponses apportées et s'engage à informer sans délai Metentis Patrimoine de tout changement de circonstances pouvant modifier son statut, dans les 30 jours suivant ce changement. Toutes les personnes listées ci-dessus doivent signer.</p>
+  `;
+
+  state.personnes.forEach((p,idx)=>{
+    const prefix = `personnes[${idx}]`;
+    const label = personLabel(idx, `Personne ${idx+1}`);
+    html += `
+    <div class="attest-box" style="margin-top:14px;">
+      <span class="tag" style="display:block;margin-bottom:10px;">${label} <span style="font-weight:400;color:var(--muted);font-size:11px;text-transform:none;letter-spacing:0;">(${personRoleLabel(p)})</span></span>
+      <label class="check-opt">
+        <input type="checkbox" data-path="${prefix}.signatureConsent" ${p.signatureConsent?'checked':''}>
+        Je certifie sur l'honneur l'exactitude des informations transmises dans ce formulaire, je reconnais avoir pris connaissance des informations relatives au traitement de mes données personnelles (RGPD), à la réglementation PPE, FATCA et CRS/AEOI décrites ci-dessus, et j'y consens.
+      </label>
+      <div class="grid2" style="margin-top:16px;">
+        ${field(state,`${prefix}.signatureNom`,"Nom tapé en signature",'text',{required:true})}
+        ${field(state,`${prefix}.signatureDate`,"Date","date",{required:true})}
+      </div>
+    </div>
+    `;
+  });
+
+  html += `</div>`;
+  return html;
+}
+
+/* ============ RENDER / NAV ============ */
+function renderSteps(scrollTop){
+  if(scrollTop===undefined) scrollTop = true;
+  document.getElementById("stepsNav").innerHTML = STEPS.map((s,i)=>
+    `<button type="button" class="step-pill ${i===currentStep?'active':i<currentStep?'done':''}" data-goto="${i}">${i+1}. ${s.short}</button>`
+  ).join('');
+  document.getElementById("progressFill").style.width = `${((currentStep+1)/STEPS.length)*100}%`;
+  document.getElementById("progressLabel").textContent = `Étape ${currentStep+1} sur ${STEPS.length} — ${STEPS[currentStep].title}`;
+
+  const step = STEPS[currentStep];
+  const isLast = currentStep===STEPS.length-1;
+  document.getElementById("stepsContainer").innerHTML = `
+    <div class="card">
+      ${step.render()}
+      <div class="step-actions">
+        <button type="button" class="btn btn-ghost" id="prevBtn" ${currentStep===0?'disabled':''}>← Précédent</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          ${isLast?`<button type="button" class="btn btn-ghost" id="pdfDraftBtn">Télécharger mes réponses en PDF</button>`:''}
+          ${isLast?
+            `<button type="submit" class="btn btn-primary" id="submitBtn">Envoyer le dossier</button>`:
+            `<button type="button" class="btn btn-primary" id="nextBtn">Suivant →</button>`}
+        </div>
+      </div>
+    </div>`;
+  bindStepEvents();
+  if(scrollTop) window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function bindStepEvents(){
+  document.querySelectorAll("[data-goto]").forEach(el=>{
+    el.addEventListener("click",()=>{ currentStep = parseInt(el.dataset.goto); renderSteps(); });
+  });
+  document.getElementById("prevBtn")?.addEventListener("click",()=>{ currentStep--; renderSteps(); });
+  document.getElementById("nextBtn")?.addEventListener("click",()=>{
+    if(validateStep(currentStep)){ currentStep++; renderSteps(); }
+  });
+
+  // generic inputs
+  document.querySelectorAll("[data-path]").forEach(el=>{
+    const evt = (el.type==="checkbox") ? "change" : "input";
+    el.addEventListener(evt, ()=>{
+      const v = el.type==="checkbox" ? el.checked : el.value;
+      setVal(state, el.dataset.path, v);
+      handleReactiveFields(el.dataset.path);
+    });
+  });
+  // radio groups
+  document.querySelectorAll("input[type=radio][data-path]").forEach(el=>{
+    el.addEventListener("change", ()=>{
+      setVal(state, el.dataset.path, el.value);
+      handleReactiveFields(el.dataset.path);
+    });
+  });
+
+  // add repeatable row (nested, arbitrary base path)
+  document.querySelectorAll("[data-addrep]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const [basePath, schemaKey] = el.dataset.addrep.split(":");
+      const arr = getVal(state, basePath);
+      arr.push(blankRowFor(schemaKey));
+      renderSteps(false);
+    });
+  });
+  // remove repeatable row
+  document.querySelectorAll("[data-removerep]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const [basePath, idxStr] = el.dataset.removerep.split(":");
+      const arr = getVal(state, basePath);
+      arr.splice(parseInt(idxStr),1);
+      renderSteps(false);
+    });
+  });
+
+  // add person
+  document.querySelectorAll("[data-addperson]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const role = el.dataset.addperson;
+      state.personnes.push(emptyPerson({[role]:true}));
+      renderSteps(false);
+    });
+  });
+  // remove person
+  document.querySelectorAll("[data-removeperson]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      if(state.personnes.length<=1){ alert("Il doit rester au moins une personne renseignée."); return; }
+      const idx = parseInt(el.dataset.removeperson);
+      if(!confirm("Supprimer définitivement cette personne et toutes ses réponses ?")) return;
+      state.personnes.splice(idx,1);
+      renderSteps(false);
+    });
+  });
+  // copy address from person 1
+  document.querySelectorAll("[data-copyaddr]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const target = el.dataset.copyaddr;
+      ["adresseNum","adresseCP","adresseVille","adressePays"].forEach(k=>{
+        setVal(state, `${target}.${k}`, getVal(state, "personnes[0]."+k));
+      });
+      renderSteps(false);
+    });
+  });
+
+  // accordions
+  document.querySelectorAll("[data-accordion]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      document.getElementById(`acc_${el.dataset.accordion}`).classList.toggle("open");
+    });
+  });
+  // objective cards
+  document.querySelectorAll("[data-objcard]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const [idxStr, objIdxStr] = el.dataset.objcard.split(":");
+      const pIdx = parseInt(idxStr), oIdx = parseInt(objIdxStr);
+      const ranks = state.personnes[pIdx].objectifsRank;
+      if(ranks[oIdx]){
+        const removedRank = ranks[oIdx];
+        delete ranks[oIdx];
+        Object.keys(ranks).forEach(k=>{ if(ranks[k] > removedRank) ranks[k]--; });
+      } else {
+        const used = Object.values(ranks);
+        const next = used.length ? Math.max(...used)+1 : 1;
+        ranks[oIdx] = next;
+      }
+      renderSteps(false);
+    });
+  });
+
+  document.getElementById("pdfDraftBtn")?.addEventListener("click", generatePDF);
+  document.getElementById("sirenLookupBtn")?.addEventListener("click", lookupSiren);
+  document.getElementById("sirenInput")?.addEventListener("keydown", (e)=>{ if(e.key==="Enter"){ e.preventDefault(); lookupSiren(); } });
+
+  // address autocomplete for every rendered person card
+  state.personnes.forEach((p,idx)=> bindAddressAutocomplete(idx));
+}
+
+function handleReactiveFields(path){
+  // re-render (without scrolling) only when a field affects conditional visibility.
+  // Uses precise suffix matching so e.g. ".situationFamille" never matches ".situationFamilleDepuis".
+  const exactSuffixes = [
+    ".logement", ".situationFamille", ".envisageMariage", ".ppeLieu", ".tmiConnu",
+    ".crsResidentAutre", ".fatcaTIN", ".crsNumFiscal", ".ppeExpose", ".ppeLien",
+    ".rpSecondaire", ".beneficiaireEffectif"
+  ];
+  const isReactive = exactSuffixes.some(suf=>path.endsWith(suf)) || /^personnes\[\d+\]\.placements\[\d+\]\.type$/.test(path);
+  if(isReactive) renderSteps(false);
+}
+
+/* ============ ADDRESS AUTOCOMPLETE (API Adresse — data.gouv.fr, gratuite, sans clé) ============ */
+const addressDebounceTimers = {};
+function bindAddressAutocomplete(idx){
+  const prefix = `personnes[${idx}]`;
+  const input = document.getElementById(`addrInput_p${idx}`);
+  const box = document.getElementById(`addrSuggest_p${idx}`);
+  if(!input || !box) return;
+  input.addEventListener("input", ()=>{
+    setVal(state, `${prefix}.adresseNum`, input.value);
+    clearTimeout(addressDebounceTimers[idx]);
+    const q = input.value.trim();
+    if(q.length<4){ box.classList.remove("show"); box.innerHTML=""; return; }
+    addressDebounceTimers[idx] = setTimeout(()=>fetchAddressSuggestions(prefix,q,box), 350);
+  });
+  input.addEventListener("blur", ()=>{ setTimeout(()=>box.classList.remove("show"), 150); });
+}
+async function fetchAddressSuggestions(prefix,q,box){
+  try{
+    const resp = await fetch(`https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(q)}&limit=5`);
+    if(!resp.ok) throw new Error("addr api error");
+    const data = await resp.json();
+    const feats = data.features || [];
+    if(feats.length===0){ box.classList.remove("show"); box.innerHTML=""; return; }
+    box.innerHTML = feats.map((f,i)=>`<div class="addr-suggestion-item" data-addrsel="${i}">${escapeHtml(f.properties.label)}</div>`).join('');
+    box.classList.add("show");
+    box.querySelectorAll("[data-addrsel]").forEach(el=>{
+      el.addEventListener("mousedown", (e)=>{
+        e.preventDefault();
+        const idx = parseInt(el.dataset.addrsel);
+        applyAddressSelection(prefix, feats[idx]);
+      });
+    });
+  }catch(e){ box.classList.remove("show"); box.innerHTML=""; }
+}
+function applyAddressSelection(prefix, feat){
+  const p = feat.properties || {};
+  setVal(state, `${prefix}.adresseNum`, p.name || p.label || "");
+  setVal(state, `${prefix}.adresseCP`, p.postcode || "");
+  setVal(state, `${prefix}.adresseVille`, p.city || "");
+  setVal(state, `${prefix}.adressePays`, "France");
+  renderSteps(false);
+}
+
+/* ============ SIREN LOOKUP (API gratuite recherche-entreprises.api.gouv.fr) ============ */
+
+// Table officielle INSEE des catégories juridiques (niveau III) les plus courantes.
+// Source : https://xml.insee.fr/schema/cj-enum.html — complétée au besoin, sinon le code brut est affiché.
+const NATURE_JURIDIQUE_LABELS = {
+  "1000":"Entrepreneur individuel", "5202":"Société en nom collectif (SNC)",
+  "5306":"Société en commandite simple", "5308":"Société en commandite par actions",
+  "5410":"SARL nationale", "5498":"SARL unipersonnelle (EURL)", "5499":"Société à responsabilité limitée (SARL)",
+  "5485":"Société d'exercice libéral à responsabilité limitée (SELARL)",
+  "5505":"SA à participation ouvrière à conseil d'administration", "5510":"SA nationale à conseil d'administration",
+  "5599":"Société anonyme (SA) à conseil d'administration", "5605":"SA à participation ouvrière à directoire",
+  "5610":"SA nationale à directoire", "5699":"Société anonyme par actions simplifiées",
+  "5710":"Société par actions simplifiée (SAS)", "5720":"Société par actions simplifiée unipersonnelle (SASU)",
+  "5785":"Société d'exercice libéral par actions simplifiée (SELAS)", "5800":"Société européenne",
+  "6220":"Groupement d'intérêt économique (GIE)", "6317":"Société coopérative agricole",
+  "6521":"Société civile de placement collectif immobilier (SCPI)", "6534":"Groupement foncier agricole",
+  "6540":"Société civile immobilière (SCI)", "6541":"Société civile immobilière de construction vente",
+  "6561":"SCP d'avocats", "6565":"SCP de notaires", "6569":"SCP de commissaires aux comptes",
+  "6585":"Société civile professionnelle (SCP)", "6589":"Société civile de moyens (SCM)",
+  "6599":"Autre société civile", "9210":"Association non déclarée", "9220":"Association déclarée",
+  "9230":"Association déclarée reconnue d'utilité publique", "9300":"Fondation",
+  "9900":"Autre personne morale de droit privé"
+};
+function natureJuridiqueLabel(code){
+  if(!code) return "";
+  const c = String(code);
+  return NATURE_JURIDIQUE_LABELS[c] || `Code catégorie juridique INSEE ${c} — à vérifier sur insee.fr`;
+}
+
+// Table officielle INSEE des tranches d'effectif salarié.
+// Source : documentation API Sirene / API Entreprise (entreprise.api.gouv.fr).
+const TRANCHE_EFFECTIF_LABELS = {
+  "NN":"Non employeuse", "00":"0 salarié", "01":"1 à 2 salariés", "02":"3 à 5 salariés",
+  "03":"6 à 9 salariés", "11":"10 à 19 salariés", "12":"20 à 49 salariés", "21":"50 à 99 salariés",
+  "22":"100 à 199 salariés", "31":"200 à 249 salariés", "32":"250 à 499 salariés",
+  "41":"500 à 999 salariés", "42":"1 000 à 1 999 salariés", "51":"2 000 à 4 999 salariés",
+  "52":"5 000 à 9 999 salariés", "53":"10 000 salariés et plus"
+};
+function trancheEffectifLabel(code){
+  if(!code) return "";
+  return TRANCHE_EFFECTIF_LABELS[String(code)] || String(code);
+}
+
+function setSirenStatus(kind, msg){
+  const el = document.getElementById("sirenStatus");
+  if(!el) return;
+  el.className = `siren-status show ${kind}`;
+  el.textContent = msg;
+}
+async function lookupSiren(){
+  const input = document.getElementById("sirenInput");
+  const raw = (input.value || "").replace(/\s+/g,"");
+  setVal(state, "personneMorale.siren", raw);
+  if(!/^\d{9}$/.test(raw)){
+    setSirenStatus("error", "Le SIREN doit comporter 9 chiffres.");
+    return;
+  }
+  setSirenStatus("loading", "Recherche en cours…");
+  try{
+    // Recherche exacte par SIREN (syntaxe officielle "siren:XXXXXXXXX" de l'API)
+    const resp = await fetch(`https://recherche-entreprises.api.gouv.fr/search?q=siren:${raw}&per_page=1`);
+    if(!resp.ok) throw new Error("api error");
+    const data = await resp.json();
+    const res = (data.results && data.results[0]) || null;
+    if(!res || String(res.siren)!==raw){
+      setSirenStatus("notfound", "Aucune entreprise trouvée pour ce SIREN. Vous pouvez compléter les champs manuellement.");
+      return;
+    }
+    applySirenResult(res);
+    setSirenStatus("success", "Informations récupérées — merci de vérifier et compléter les champs manquants (le libellé d'activité détaillé, le capital social et la date de clôture ne sont pas toujours fournis par cette API gratuite).");
+  }catch(e){
+    setSirenStatus("error", "Impossible de contacter le service de recherche d'entreprises. Merci de compléter les champs manuellement.");
+  }
+}
+function applySirenResult(res){
+  const pm = state.personneMorale;
+  pm.siren = String(res.siren || pm.siren);
+  pm.denomination = res.nom_complet || res.nom_raison_sociale || pm.denomination;
+  pm.sigle = res.sigle || pm.sigle;
+  pm.formeJuridique = natureJuridiqueLabel(res.nature_juridique) || pm.formeJuridique;
+  pm.dateCreation = res.date_creation || pm.dateCreation;
+  // res.siege.adresse est déjà une adresse complète formatée par l'API (voie + CP + ville) ;
+  // on la reprend telle quelle et on la complète avec les champs structurés pour CP/ville.
+  const siege = res.siege || {};
+  pm.adresseSiege = siege.adresse || pm.adresseSiege;
+  pm.codePostalSiege = siege.code_postal || pm.codePostalSiege;
+  pm.villeSiege = siege.libelle_commune || pm.villeSiege;
+  // L'API renvoie uniquement le CODE NAF (ex. "62.01Z"), pas son libellé : les deux champs
+  // du formulaire seront donc pré-remplis avec la même valeur, à affiner manuellement si besoin.
+  pm.activitePrincipale = res.activite_principale || pm.activitePrincipale;
+  pm.codeNAF = res.activite_principale || pm.codeNAF;
+  pm.nombreSalaries = trancheEffectifLabel(res.tranche_effectif_salarie) || pm.nombreSalaries;
+  // Capital social et date de clôture d'exercice : non fournis par cette API gratuite, restent manuels.
+
+  const dirigeants = res.dirigeants || [];
+  if(dirigeants.length && state.personnes.length){
+    const p0 = state.personnes[0];
+    const d = dirigeants[0];
+    if(!p0.nom) p0.nom = d.nom || d.denomination || "";
+    if(!p0.prenom) p0.prenom = d.prenoms || "";
+    if(!p0.fonctionDansSociete) p0.fonctionDansSociete = d.qualite || "";
+  }
+  renderSteps(false);
+}
+
+/* ============ VALIDATION ============ */
+function isValidEmail(v){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||"").trim());
+}
+function validateStep(i){
+  const errors = [];
+
+  if(i===0){
+    if(!getVal(state,"personneMorale.siren") || !/^\d{9}$/.test(getVal(state,"personneMorale.siren"))) errors.push("le numéro SIREN (9 chiffres)");
+    if(!getVal(state,"personneMorale.denomination")) errors.push("la dénomination sociale");
+    if(!state.personnes.some(p=>p.role.representantLegal)) errors.push("au moins un représentant légal");
+    state.personnes.forEach((p,idx)=>{
+      const label = personLabel(idx, `personne ${idx+1}`);
+      const prefix = `personnes[${idx}]`;
+      ["nom","prenom","dateNaissance","mobile","email","fonctionDansSociete"].forEach(k=>{
+        if(!getVal(state,`${prefix}.${k}`)) errors.push(`les champs d'identité obligatoires (${label})`);
+      });
+      if(getVal(state,`${prefix}.email`) && !isValidEmail(getVal(state,`${prefix}.email`))) errors.push(`une adresse email valide (${label})`);
+    });
+  }
+
+  if(i===1){
+    state.personnes.forEach((p,idx)=>{
+      const label = personLabel(idx, `personne ${idx+1}`);
+      const prefix = `personnes[${idx}]`;
+      if(!getVal(state,`${prefix}.situationFamille`)) errors.push(`la situation de famille (${label})`);
+      if(getVal(state,`${prefix}.situationFamille`)==="Marié(e)" && !getVal(state,`${prefix}.regimeMatrimonial`)) errors.push(`le régime matrimonial (${label})`);
+    });
+  }
+
+  if(i===2){
+    state.personnes.forEach((p,idx)=>{
+      const label = personLabel(idx, `personne ${idx+1}`);
+      const prefix = `personnes[${idx}]`;
+      ["statutPro","libelleProfession","proDepuis","evolutionPro"].forEach(k=>{
+        if(!getVal(state,`${prefix}.${k}`)) errors.push(`les informations professionnelles (${label})`);
+      });
+      const revenus = p.revenus || [];
+      if(revenus.length===0 || revenus.some(r=>!r.nature || !r.montant)) errors.push(`le détail des revenus, au moins une ligne complète (${label})`);
+      if(p.tmiConnu==="Oui" && !p.tmiValeur) errors.push(`la tranche marginale d'imposition (${label})`);
+    });
+  }
+
+  if(i===4){
+    state.personnes.forEach((p,idx)=>{
+      const label = personLabel(idx, `personne ${idx+1}`);
+      const prefix = `personnes[${idx}]`;
+      ["placementsSatisfaction","placementsInadaptes","autresProjetsAchat"].forEach(k=>{
+        if(!getVal(state,`${prefix}.${k}`)) errors.push(`la partie satisfaction & projets (${label})`);
+      });
+    });
+  }
+
+  if(i===5){
+    state.personnes.forEach((p,idx)=>{
+      const label = personLabel(idx, `personne ${idx+1}`);
+      if(Object.keys(p.objectifsRank||{}).length < MIN_OBJECTIFS) errors.push(`au moins ${MIN_OBJECTIFS} objectifs classés (${label})`);
+      if(!p.epargneMensuelle) errors.push(`l'épargne mensuelle envisageable (${label})`);
+      if(!p.epargnePrecaution) errors.push(`l'épargne de précaution souhaitée (${label})`);
+    });
+  }
+
+  if(i===6){
+    state.personnes.forEach((p,idx)=>{
+      const label = personLabel(idx, `personne ${idx+1}`);
+      const prefix = `personnes[${idx}]`;
+      if(!p.ppeExpose) errors.push(`la question PPE — êtes-vous exposé (${label})`);
+      if(!p.ppeLien) errors.push(`la question PPE — lien avec une PPE (${label})`);
+      if(p.ppeExpose==="Oui" || p.ppeLien==="Oui"){
+        if(!p.ppeFonction) errors.push(`la fonction exercée PPE (${label})`);
+        if(!p.ppeLieu) errors.push(`le lieu d'exercice de la fonction PPE (${label})`);
+      }
+      if(!p.fatcaCitoyenUSA) errors.push(`FATCA — citoyen USA (${label})`);
+      if(!p.fatcaResidentUSA) errors.push(`FATCA — résident fiscal USA (${label})`);
+      if(!p.fatcaTIN) errors.push(`FATCA — n° TIN (${label})`);
+      if(p.fatcaTIN==="Oui" && !p.fatcaTINNumero) errors.push(`FATCA — numéro TIN (${label})`);
+      if(!p.crsResidentAutre) errors.push(`CRS — résident fiscal d'un autre pays (${label})`);
+      if(p.crsResidentAutre==="Oui" && !p.crsPays) errors.push(`CRS — pays de résidence fiscale (${label})`);
+      if(!p.crsNumFiscal) errors.push(`CRS — n° fiscal (${label})`);
+      if(p.crsNumFiscal==="Oui" && !p.crsNumFiscalNumero) errors.push(`CRS — numéro fiscal (${label})`);
+      if(!p.signatureConsent || !p.signatureNom || !p.signatureDate) errors.push(`la case d'attestation, le nom et la date de signature (${label})`);
+    });
+  }
+
+  if(errors.length){
+    alert("Merci de compléter les éléments suivants avant de continuer :\n\n- " + errors.join("\n- "));
+    return false;
+  }
+  return true;
+}
+
+/* ============ PDF GENERATION ============ */
+function generatePDF(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"pt", format:"a4"});
+  const green = [26,58,46]; const gold=[200,169,110];
+  const logoDataUrl = (typeof METENTIS_LOGO_BASE64!=="undefined" && METENTIS_LOGO_BASE64) ? METENTIS_LOGO_BASE64 : null;
+  const logoRatio = (typeof METENTIS_LOGO_RATIO!=="undefined" && METENTIS_LOGO_RATIO) ? METENTIS_LOGO_RATIO : 4.8;
+  function logoFormat(){
+    if(logoDataUrl && logoDataUrl.includes("image/jpeg")) return "JPEG";
+    if(logoDataUrl && logoDataUrl.includes("image/jpg")) return "JPEG";
+    if(logoDataUrl && logoDataUrl.includes("image/webp")) return "WEBP";
+    return "PNG";
+  }
+  function drawLogoBadge(rightEdge, yTop, h){
+    if(!logoDataUrl) return;
+    const w = h * logoRatio;
+    const padX = 9, padY = 6;
+    const badgeW = w + padX*2;
+    const badgeLeft = rightEdge - badgeW;
+    const imgX = badgeLeft + padX;
+    doc.setFillColor(255,255,255);
+    try{ doc.roundedRect(badgeLeft, yTop-padY, badgeW, h+padY*2, 4, 4, 'F'); }
+    catch(e){ doc.rect(badgeLeft, yTop-padY, badgeW, h+padY*2, 'F'); }
+    try{ doc.addImage(logoDataUrl, logoFormat(), imgX, yTop, w, h); }catch(e){}
+  }
+  let y = 0;
+
+  function coverPage(){
+    doc.setFillColor(...green); doc.rect(0,0,595,116,'F');
+    if(logoDataUrl){ drawLogoBadge(579, 12, 18); }
+    doc.setTextColor(255,255,255); doc.setFont("times","bold"); doc.setFontSize(19);
+    doc.text("Metentis Patrimoine", 40, 48);
+    doc.setFontSize(11.5); doc.setFont("helvetica","normal");
+    doc.text("Recueil d'informations KYC — Personne Morale", 40, 70);
+    doc.setFontSize(9); doc.setTextColor(220,230,224);
+    doc.text(`Document généré le ${new Date().toLocaleDateString('fr-FR')}`, 40, 88);
+    doc.setTextColor(0,0,0);
+    y = 145;
+  }
+  function runningHeader(){
+    if(logoDataUrl){ drawLogoBadge(579, 8, 12); }
+    doc.setFont("helvetica","bold"); doc.setFontSize(10.5); doc.setTextColor(...green);
+    doc.text("Metentis Patrimoine", 40, 28);
+    doc.setFont("helvetica","normal"); doc.setFontSize(7.8); doc.setTextColor(110,110,110);
+    doc.text("Recueil d'informations KYC — Personne Morale", 40, 42);
+    doc.setDrawColor(...gold); doc.setLineWidth(0.75); doc.line(40,50,555,50);
+    doc.setTextColor(0,0,0);
+  }
+  function h(title){
+    if(y>750){ doc.addPage(); runningHeader(); y=90; }
+    doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.setTextColor(...green);
+    doc.text(title, 40, y); y+=8;
+    doc.setDrawColor(...gold); doc.setLineWidth(1); doc.line(40,y,555,y); y+=18;
+    doc.setTextColor(0,0,0); doc.setFont("helvetica","normal"); doc.setFontSize(10);
+  }
+  function qa(question, answer){
+    if(y>770){ doc.addPage(); runningHeader(); y=90; }
+    doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(120,120,120);
+    const qLines = doc.splitTextToSize(String(question), 515);
+    doc.text(qLines, 40, y);
+    y += qLines.length*10.5 + 3;
+    doc.setFont("helvetica","normal"); doc.setFontSize(10.5); doc.setTextColor(20,20,20);
+    const isEmpty = answer===undefined || answer===null || answer==="" || answer===false;
+    const ans = isEmpty ? "Non renseigné" : (answer===true ? "Oui" : String(answer));
+    const aLines = doc.splitTextToSize(ans, 515);
+    if(y + aLines.length*13 > 800){ doc.addPage(); runningHeader(); y=90; }
+    doc.text(aLines, 40, y);
+    y += aLines.length*13 + 9;
+  }
+  function table(head, rows){
+    if(rows.length===0) return;
+    doc.autoTable({
+      startY:y, head:[head], body:rows, margin:{left:40,right:40, bottom:45, top:90},
+      styles:{fontSize:7.5, cellPadding:4}, headStyles:{fillColor:green, textColor:255},
+      theme:'striped',
+      didDrawPage:(data)=>{ if(data.pageNumber>1) runningHeader(); }
+    });
+    y = doc.lastAutoTable.finalY + 20;
+  }
+
+  coverPage();
+
+  // 0. Personne morale
+  const pm = state.personneMorale;
+  h("Personne morale — Identité de la structure");
+  qa("SIREN", pm.siren);
+  qa("Dénomination sociale", pm.denomination + (pm.sigle?` (${pm.sigle})`:''));
+  qa("Forme juridique", pm.formeJuridique);
+  qa("Date de création", pm.dateCreation);
+  qa("Activité principale", pm.activitePrincipale);
+  qa("Code NAF / APE", pm.codeNAF);
+  qa("Nombre de salariés", pm.nombreSalaries);
+  qa("Capital social", pm.capitalSocial?`${pm.capitalSocial} €`:'');
+  qa("Date de clôture de l'exercice", pm.dateCloture);
+  qa("Adresse du siège social", `${pm.adresseSiege||''}, ${pm.codePostalSiege||''} ${pm.villeSiege||''}, ${pm.paysSiege||''}`.trim());
+
+  h("Représentants légaux & bénéficiaires effectifs — Vue d'ensemble");
+  table(["Personne","Rôle(s)","Fonction dans la structure"],
+    state.personnes.map((p,idx)=>[personLabel(idx,`Personne ${idx+1}`), personRoleLabel(p), p.fonctionDansSociete]));
+
+  function block_identite(idx,label){
+    const s = state.personnes[idx];
+    h(`${label} — Identité & coordonnées`);
+    qa("Rôle(s)", personRoleLabel(s));
+    qa("Civilité, nom et prénom", `${s.civilite||''} ${s.nom||''} ${s.prenom||''}`.trim());
+    qa("Nom de naissance", s.nomNaissance);
+    qa("Né(e) le", s.dateNaissance);
+    qa("Lieu de naissance", s.lieuNaissance);
+    qa("Nationalité", s.nationalite);
+    qa("Fonction au sein de la structure", s.fonctionDansSociete);
+    qa("Mobile", s.mobile);
+    qa("Email", s.email);
+    qa("Adresse", `${s.adresseNum||''}, ${s.adresseCP||''} ${s.adresseVille||''}, ${s.adressePays||''}`.trim());
+    qa("Vous êtes (logement)", s.logement);
+    if(s.logement && s.logement!=="Propriétaire"){
+      qa("Projet d'achat de résidence principale ?", s.projetAchatRP);
+      qa("Souhaitez-vous un accompagnement pour le financement ?", s.projetAccompagnement);
+      qa("Description du projet", s.projetDescription);
+    }
+  }
+  function block_famille(idx,label){
+    const s = state.personnes[idx];
+    h(`${label} — Situation de famille`);
+    qa("Situation de famille", s.situationFamille);
+    qa("Depuis le", s.situationFamilleDepuis);
+    if(s.situationFamille==="Marié(e)") qa("Régime matrimonial", `${s.regimeMatrimonial||''} ${s.regimeMatrimonialPrecision||''}`.trim());
+    qa("Envisagez-vous de vous marier / pacser ?", s.envisageMariage);
+    if(s.envisageMariage==="Oui") qa("Date envisagée", s.envisageMariageDate);
+    qa("Protection du conjoint / de la famille", s.protectionConjoint);
+    if((s.enfants||[]).length){
+      table(["Nom","Prénom","Naissance","À charge","Garde alt."],
+        s.enfants.map(e=>[e.nom,e.prenom,e.dateNaissance,e.aCharge?"Oui":"Non",e.gardeAlternee?"Oui":"Non"]));
+    } else qa("Enfants renseignés", "");
+  }
+  function block_pro(idx,label){
+    const s = state.personnes[idx];
+    h(`${label} — Profession`);
+    qa("Statut professionnel", s.statutPro);
+    qa("Libellé de la profession", s.libelleProfession);
+    qa("Depuis quelle date", s.proDepuis);
+    qa("Évolution professionnelle envisagée", s.evolutionPro);
+    if((s.revenus||[]).length){
+      table(["Nature","Montant annuel (€)"], s.revenus.map(r=>[r.nature,r.montant]));
+    } else qa("Détail des revenus", "");
+    h(`${label} — Situation fiscale (facultatif)`);
+    qa("Connaissez-vous votre TMI ?", s.tmiConnu);
+    if(s.tmiConnu==="Oui") qa("Votre TMI", s.tmiValeur);
+    qa("Changement de vie impactant la fiscalité", s.changementFiscal);
+  }
+  function block_avenir(idx,label){
+    const s = state.personnes[idx];
+    h(`${label} — Vision de l'avenir`);
+    qa("Âge et modalités de retraite envisagés", s.retraiteAge);
+    qa("Revenu mensuel souhaité à la retraite", s.retraiteRevenusSouhaites?`${s.retraiteRevenusSouhaites} €/mois`:'');
+    qa("Pension de retraite estimée", s.retraitePensionEstimee?`${s.retraitePensionEstimee} €/mois`:'');
+    qa("Transmission de patrimoine anticipée ?", s.transmissionAnticipee);
+    qa("Détail transmission", s.transmissionDetail);
+  }
+  function block_patrimoine(idx,label){
+    const s = state.personnes[idx];
+    h(`${label} — Placements financiers`);
+    if((s.placements||[]).length){
+      table(["Type","Établissement","Souscription","Valeur (€)","Vers. annuel (€)"],
+        s.placements.map(p=>[p.type==="Autre"?`Autre : ${p.typeAutre||''}`:p.type,p.etablissement,p.dateSouscription,p.valeurActuelle,p.versementAnnuel]));
+    } else qa("Placements renseignés", "");
+    h(`${label} — Immobilier`);
+    if((s.immobilier||[]).length){
+      table(["Type","Ville","RP/Sec/Locatif","Location","Valeur (€)","Loyer net (€)"],
+        s.immobilier.map(i=>[i.type,i.ville,i.rpSecondaire,i.locationType,i.valeurActuelle,i.loyerNet]));
+    } else qa("Biens immobiliers renseignés", "");
+    h(`${label} — Patrimoine professionnel / autres actifs`);
+    if((s.patrimoinePro||[]).length){
+      table(["Libellé","Valeur actuelle (€)"], s.patrimoinePro.map(p=>[p.libelle,p.valeurActuelle]));
+    } else qa("Autres actifs renseignés", "");
+    h(`${label} — Charges`);
+    if((s.charges||[]).length){
+      table(["Libellé","Par mois (€)"], s.charges.map(c=>[c.libelle,c.parMois]));
+    } else qa("Charges renseignées", "");
+    h(`${label} — Crédits`);
+    if((s.credits||[]).length){
+      table(["Type","Prêteur","Taux (%)","Montant (€)","CRD (€)","Mensualité (€)"],
+        s.credits.map(c=>[c.type,c.etablissementPreteur,c.tauxNominal,c.montantCredit,c.capitalRestantDu,c.mensualites]));
+    } else qa("Crédits renseignés", "");
+    h(`${label} — Satisfaction & projets`);
+    qa("Note de satisfaction sur les placements actuels (1 à 10)", s.placementsSatisfaction);
+    qa("Montant envisagé pour une réorganisation", s.reorganisationMontant?`${s.reorganisationMontant} €`:'');
+    qa("Placements jugés inadaptés et pourquoi", s.placementsInadaptes);
+    qa("Autres projets d'achats à venir", s.autresProjetsAchat);
+  }
+  function block_objectifs(idx,label){
+    const s = state.personnes[idx];
+    h(`${label} — Objectifs patrimoniaux prioritaires`);
+    const ranked = Object.entries(s.objectifsRank||{}).sort((a,b)=>a[1]-b[1]).map(([oi])=>OBJECTIFS[oi]);
+    if(ranked.length===0) qa("Objectifs classés", "");
+    ranked.forEach((o,i)=>qa(`Priorité n°${i+1}`, o));
+    qa("Épargne mensuelle envisageable", s.epargneMensuelle?`${s.epargneMensuelle} €/mois`:'');
+    qa("Épargne de précaution souhaitée", s.epargnePrecaution?`${s.epargnePrecaution} €`:'');
+    qa("Précisions", s.objectifsPrecisions);
+  }
+  function block_conformite(idx,label){
+    const s = state.personnes[idx];
+    h(`${label} — Conformité réglementaire`);
+    qa("Personne Politiquement Exposée (PPE) ?", s.ppeExpose);
+    qa("Lien familial / association étroite avec une PPE ?", s.ppeLien);
+    qa("Fonction exercée", s.ppeFonction);
+    qa("Fonction exercée en France ou à l'étranger", s.ppeLieu==="À l'étranger" ? `À l'étranger${s.ppeAutrePays?` (${s.ppeAutrePays})`:''}` : s.ppeLieu);
+    qa("Depuis quelle date (PPE)", s.ppeDepuis);
+    qa("Citoyen des USA ?", s.fatcaCitoyenUSA);
+    qa("Résident fiscal des USA ?", s.fatcaResidentUSA);
+    qa("Possédez-vous un n° TIN ?", s.fatcaTIN);
+    if(s.fatcaTIN==="Oui") qa("Numéro TIN", s.fatcaTINNumero);
+    qa("Résident fiscal d'un pays autre que la France / les USA ?", s.crsResidentAutre);
+    if(s.crsResidentAutre==="Oui") qa("Lequel ?", s.crsPays);
+    qa("Possédez-vous le n° fiscal de ce pays ?", s.crsNumFiscal);
+    if(s.crsNumFiscal==="Oui") qa("Numéro fiscal", s.crsNumFiscalNumero);
+  }
+
+  state.personnes.forEach((p,idx)=>{
+    const label = personLabel(idx, `Personne ${idx+1}`);
+    block_identite(idx,label);
+    block_famille(idx,label);
+  });
+  state.personnes.forEach((p,idx)=> block_pro(idx, personLabel(idx, `Personne ${idx+1}`)));
+  state.personnes.forEach((p,idx)=> block_avenir(idx, personLabel(idx, `Personne ${idx+1}`)));
+  state.personnes.forEach((p,idx)=> block_patrimoine(idx, personLabel(idx, `Personne ${idx+1}`)));
+  state.personnes.forEach((p,idx)=> block_objectifs(idx, personLabel(idx, `Personne ${idx+1}`)));
+  state.personnes.forEach((p,idx)=> block_conformite(idx, personLabel(idx, `Personne ${idx+1}`)));
+
+  h("Signatures");
+  state.personnes.forEach((p,idx)=>{
+    const label = personLabel(idx, `Personne ${idx+1}`);
+    qa(`Signé par — ${label}`, p.signatureNom);
+    qa(`Date de signature — ${label}`, p.signatureDate);
+    qa(`Consentement RGPD / PPE / FATCA / CRS — ${label}`, p.signatureConsent ? "Case cochée — accepté" : "Non renseigné");
+  });
+
+  // Annexe RGPD — texte intégral
+  doc.addPage(); runningHeader(); y=90;
+  h("Annexe — Protection des données personnelles (RGPD)");
+  doc.setFont("helvetica","normal"); doc.setFontSize(8.3); doc.setTextColor(40,40,40);
+  const rgpdText = "Conformément à la réglementation en vigueur en matière de protection des données personnelles, les données personnelles du client et/ou prospect sont collectées par les consultants de Metentis Patrimoine qui agissent pour le compte de la société Metentis Patrimoine, responsables de traitement. Ces données sont traitées pour la fourniture des services qu'elles proposent : à des fins de gestion et/ou de suivi de l'exécution du contrat avec le responsable du traitement ; de conformité avec certaines obligations règlementaires relatives à la lutte contre le blanchiment et le financement du terrorisme (L561-5 et suivants CMF), de connaissance client (article 314-44 RG AMF, article L132-27-1 Code des assurances, R519-21 du code monétaire et financier) ; et d'agrégation des bases de données clients communes au groupe de sociétés. Metentis Patrimoine s'engage à supprimer les données personnelles des prospects trois ans après la date de la signature de ce document. Metentis Patrimoine s'engage à supprimer les données cinq ans après la cessation de la relation entre les responsables de traitement et le client. Metentis Patrimoine s'engage à supprimer les données personnelles cinq ans après la fin de l'engagement de location prévu par le dispositif fiscal en vigueur. Le client bénéficie d'un droit d'accès, de rectification, d'effacement ou de portabilité des données ainsi que d'un droit de limitation ou d'opposition au traitement de ses données personnelles qu'il peut exercer à l'adresse suivante : thibaud.sarron@metentis-patrimoine.com. Le Client et/ou le prospect peut introduire une réclamation au sujet du traitement de ses données personnelles. Les données recueillies pourront être transmises à des tiers (assureurs, sociétés de gestion, promoteurs immobiliers, etc.) en vue de l'accomplissement des diligences nécessaires au traitement des souscriptions et/ou commandes immobilières et/ou de la gestion de la relation. Le client accepte de libérer par les présentes la société Metentis Patrimoine de son obligation de respect du secret professionnel, l'autorise à transmettre les données à toute société exploitant un agrégateur de données. Le consentement susvisé est volontaire et peut être radié ou annulé à tout moment. Le client reconnaît qu'une modification de sa situation peut avoir une incidence sur le service d'investissement ou le conseil fourni. Aussi, doivent être signalées à Metentis Patrimoine, toutes les modifications nécessaires. Si le client ne communique pas les informations requises, le consultant ne pourra pas poursuivre sa mission et devra s'abstenir de recommander les opérations, instruments de services. Au regard de la règlementation FATCA, le client certifie sur l'honneur l'exactitude des réponses apportées ci-dessus et s'engage à informer sans délai l'assureur de tout changement de circonstances pouvant modifier son statut et à fournir une nouvelle auto certification sur le formulaire approprié accompagné des justificatifs éventuels dans les 30 jours suivant ce changement.";
+  const rgpdLines = doc.splitTextToSize(rgpdText, 515);
+  rgpdLines.forEach(line=>{
+    if(y>800){ doc.addPage(); runningHeader(); y=90; doc.setFont("helvetica","normal"); doc.setFontSize(8.3); doc.setTextColor(40,40,40); }
+    doc.text(line, 40, y); y+=11.5;
+  });
+
+  addLegalFooter(doc);
+  doc.save(`Metentis_KYC_PM_${(state.personneMorale.denomination||'structure').replace(/[^a-zA-Z0-9]/g,'_')}_${new Date().toISOString().slice(0,10)}.pdf`);
+}
+
+function addLegalFooter(doc){
+  const totalPages = doc.internal.getNumberOfPages();
+  const legal = "METENTIS PATRIMOINE - 6 Rue Pouchet, 75017 PARIS - SIREN : 983 642 497\nConseiller en Investissements Financiers (CIF), Mandataire d'intermédiaire d'assurance (MIA) & Mandataire d'intermédiaire en Opérations de Banque et en Services de Paiement (MIOBSP) - Immatriculé à l'ORIAS sous le n°24001368 - www.orias.fr\nAdhérent de l'ANACOFI-CIF, association agréée par l'AMF - R.C. Professionnelle MMA IARD Assurances n° 127 128 662";
+  const rawLines = legal.split("\n");
+  for(let p=1;p<=totalPages;p++){
+    doc.setPage(p);
+    doc.setDrawColor(220,220,220); doc.setLineWidth(0.5); doc.line(40,808,555,808);
+    doc.setFont("helvetica","normal"); doc.setFontSize(6.3); doc.setTextColor(120,120,120);
+    let fy = 817;
+    rawLines.forEach(raw=>{
+      const wrapped = doc.splitTextToSize(raw, 500);
+      wrapped.forEach(l=>{ doc.text(l, 297.5, fy, {align:"center"}); fy+=7.5; });
+    });
+    doc.setFontSize(7); doc.setTextColor(150,150,150);
+    doc.text(`${p} / ${totalPages}`, 555, 817, {align:"right"});
+    doc.setTextColor(0,0,0);
+  }
+}
+
+/* ============ URL STATE RESTORE ============ */
+function encodeStateToURL(){
+  const json = JSON.stringify(state);
+  const b64 = btoa(unescape(encodeURIComponent(json)));
+  return `${window.location.origin}${window.location.pathname}?data=${b64}`;
+}
+function restoreStateFromURL(){
+  const params = new URLSearchParams(window.location.search);
+  const data = params.get("data");
+  if(!data) return false;
+  try{
+    const json = decodeURIComponent(escape(atob(data)));
+    const restored = JSON.parse(json);
+    Object.assign(state, restored);
+    return true;
+  }catch(e){ console.error("Impossible de restaurer les données", e); return false; }
+}
+
+/* ============ SUBMIT ============ */
+document.getElementById("kycForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  if(!validateStep(STEPS.length-1)) return;
+
+  const submitBtn = document.getElementById("submitBtn");
+  submitBtn.disabled = true; submitBtn.textContent = "Envoi en cours…";
+
+  const restoreLink = encodeStateToURL();
+  const payload = {
+    _subject: `Nouveau recueil KYC Personne Morale — ${state.personneMorale.denomination || ''}`,
+    personne_morale_siren: state.personneMorale.siren,
+    personne_morale_denomination: state.personneMorale.denomination,
+    nombre_personnes: state.personnes.length,
+    lien_restauration_donnees: restoreLink,
+    donnees_completes_json: JSON.stringify(state)
+  };
+
+  try{
+    const resp = await fetch(FORMSPREE_ENDPOINT, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+      body: JSON.stringify(payload)
+    });
+    if(!resp.ok) throw new Error("Erreur d'envoi");
+    document.getElementById("kycForm").style.display = "none";
+    document.getElementById("stepsNav").style.display = "none";
+    document.getElementById("successScreen").style.display = "block";
+  }catch(err){
+    alert("Une erreur est survenue lors de l'envoi. Merci de réessayer, ou de contacter directement Thibaud Sarron.");
+    submitBtn.disabled = false; submitBtn.textContent = "Envoyer le dossier";
+  }
+});
+
+document.getElementById("dlPdfBtn").addEventListener("click", generatePDF);
+
+/* ============ INIT ============ */
+if(METENTIS_LOGO_BASE64){
+  const logoEl = document.getElementById("brandLogo");
+  const cornerBadge = document.getElementById("cornerLogoBadge");
+  if(logoEl){ logoEl.src = METENTIS_LOGO_BASE64; }
+  if(cornerBadge){ cornerBadge.style.display = "inline-flex"; }
+}
+restoreStateFromURL();
+renderSteps();
+
+</script>
+</body>
+</html>
